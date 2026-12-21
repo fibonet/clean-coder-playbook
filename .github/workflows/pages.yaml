@@ -1,4 +1,4 @@
-name: Build and publish docs
+name: Build and Publish Pages
 
 on:
   push:

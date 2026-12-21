@@ -6,8 +6,7 @@ and pull request there.
 
 ## For Each Task
 
-1. Fetch the latest `main` from `origin` and create a new branch directly from
-   `origin/main`, named `auto-<task-slug>`.
+1. create a new branch directly from the latest main branch, named `auto-<task-slug>`.
 2. Keep the branch for this task only. If continuing the same task, continue
    on its existing branch. Start a different task on a new branch from the
    latest `origin/main`.
