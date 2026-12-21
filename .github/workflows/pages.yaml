@@ -1,20 +1,47 @@
-name: Publish to GitHub Pages
+name: Build and publish docs
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - '**'
+    tags:
+      - '*.*'
+      - '*.*.*'
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+permissions:
+  contents: read
 
 jobs:
   build:
-    name: Publish
     runs-on: ubuntu-latest
-
+    outputs:
+      publish: ${{ steps.release_tag.outputs.publish }}
     steps:
-      - name: Checkout main
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+
+      - name: Check release tag
+        id: release_tag
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" =~ ^refs/tags/[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build website
+        uses: docker://squidfunk/mkdocs-material:9
+        with:
+          args: build --strict
+
+  deploy:
+    if: needs.build.outputs.publish == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
 
       - name: Deploy MkDocs
         uses: mhausenblas/mkdocs-deploy-gh-pages@1.26
