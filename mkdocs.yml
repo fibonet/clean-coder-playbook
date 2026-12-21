@@ -1,0 +1,12 @@
+site_name: The Clean Coder's Playbook
+site_url: https://fibonet.github.io/clean-coder-playbook/
+repo_url: https://github.com/fibonet/clean-coder-playbook
+
+nav:
+  - Introduction: index.md
+  - Principles: principles.md
+  - Practices:
+      - Object Calisthenics: practices/object-calisthenics-summary.md
+  - Language guides:
+      - JavaScript: guides/javascript.md
+      - Python: guides/python.md
