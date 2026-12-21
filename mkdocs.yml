@@ -2,6 +2,9 @@ site_name: The Clean Coder's Playbook
 site_url: https://kopsha.github.io/clean-coder-playbook/
 repo_url: https://github.com/kopsha/clean-coder-playbook
 
+theme:
+  name: material
+
 nav:
   - Introduction: index.md
   - Principles: principles.md
