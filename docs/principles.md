@@ -1,26 +1,4 @@
-# The Clean Coder's Playbook
-
-Software should be easy to understand, easy to verify, and inexpensive to
-change.
-
-This playbook begins with the discipline of structured programming and the
-feedback-driven practices of eXtreme Programming:
-
-- Structured programming guides how we construct understandable code.
-- eXtreme Programming guides how we safely discover, validate, and evolve it.
-
-The rules that follow are guidance for engineering judgement, not a catalogue
-of rituals. Apply them in context, challenge them with evidence, and prefer the
-principle behind a rule over mechanical compliance.
-
-Use this playbook when designing code, reviewing changes, and establishing team
-conventions. It provides questions and defaults, not universal rules. The
-language-specific guides turn these principles into concrete conventions and
-examples.
-
-> _"Design and programming are human activities; forget that and all is lost."_  
-> Bjarne Stroustrup, 1991
-
+# Principles
 
 ## How to Read This Playbook
 
@@ -127,7 +105,7 @@ charge, and a test can supply the same capability without infrastructure.
 ## Stop Writing Classes
 
 If an object is created only to call one method and is then discarded, use a
-function instead. A class with two methods—one of them the constructor—is a
+function instead. A class with two methods, one of them the constructor, is a
 strong signal that the class adds ceremony without providing useful state or
 behaviour.
 
@@ -411,10 +389,10 @@ when the context changes.
 
 ## Language-specific Guidance
 
-- [JavaScript and TypeScript](js-guide.md) — types, naming, errors, asynchronous
-  work, modules, state, and testing.
-- [Python](py-guide.md) — typing, naming, exceptions, control flow, packages,
-  state, and testing.
+- [JavaScript and TypeScript](guides/javascript.md) - types, naming, errors,
+  asynchronous work, modules, state, and testing.
+- [Python](guides/python.md) - typing, naming, exceptions, control flow,
+  packages, state, and testing.
 
 
 ## Foundations and Further Reading
