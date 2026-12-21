@@ -1,6 +1,6 @@
 site_name: The Clean Coder's Playbook
-site_url: https://fibonet.github.io/clean-coder-playbook/
-repo_url: https://github.com/fibonet/clean-coder-playbook
+site_url: https://kopsha.github.io/clean-coder-playbook/
+repo_url: https://github.com/kopsha/clean-coder-playbook
 
 nav:
   - Introduction: index.md
