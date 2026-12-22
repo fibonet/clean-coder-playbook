@@ -16,4 +16,3 @@ in order, working incrementally and checking factual claims.
 | A6 | Planned | ./docs/principles.md: Correctness | Make the examples' failure behavior and boundary responsibilities clear, especially what happens when parsing, loading, or saving fails. |
 | A7 | Planned | ./docs/principles.md: Incremental Development | Clarify "working and releasable" as a practical expectation and ensure the example shows each increment delivering verifiable behavior. |
 
-A1 branch: `auto-foundations-reading`.
