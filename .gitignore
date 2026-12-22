@@ -2,6 +2,7 @@
 __pycache__/
 *.py[codz]
 *$py.class
+EDITORIAL_PLAN.md
 
 # C extensions
 *.so
