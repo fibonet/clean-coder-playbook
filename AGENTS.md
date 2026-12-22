@@ -23,6 +23,11 @@ follow the editing sequence recorded in the issues.
 | Task | Rewrite an introduction or review a chapter |
 | Bug | Fix a broken link or an incorrect code example |
 
+Use the repository’s existing labels to describe the nature of the work.
+Check available labels and their descriptions before creating or updating
+an issue. Apply multiple labels when relevant. Avoid duplicating priority,
+issue type or workflow status through labels.
+
 Before creating an issue, check for existing work. Name the affected file,
 explain what the reader should gain and include a short checklist of
 acceptance criteria. For a sequence of edits, link the earlier issues from
