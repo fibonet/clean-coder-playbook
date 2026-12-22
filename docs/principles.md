@@ -397,10 +397,22 @@ when the context changes.
 
 ## Foundations and Further Reading
 
-This playbook draws particularly from:
+These works offer useful context for the principles in this playbook. They
+cover structured programming, evolutionary design, and the craft of changing
+and reading code; the summaries here do not replace the original material.
 
-- Edsger W. Dijkstra, *Notes on Structured Programming*.
-- Kent Beck and Cynthia Andres, *eXtreme Programming Explained: Embrace
-  Change*.
-- Martin Fowler, *Refactoring: Improving the Design of Existing Code*.
-- Jack Diederich, *Stop Writing Classes*, PyCon US 2012.
+- Edsger W. Dijkstra, [*Notes on Structured Programming*](https://www.cs.utexas.edu/~EWD/ewd02xx/EWD249.PDF) — a foundational discussion of
+  structured programming and reasoning about programs.
+- Kent Beck and Cynthia Andres, [*eXtreme Programming Explained: Embrace
+  Change*](https://www.informit.com/store/extreme-programming-explained-embrace-change-9780321278654),
+  2nd edition — an account of XP practices and how teams can adapt them.
+- Martin Fowler, [*Refactoring: Improving the Design of Existing Code*](https://martinfowler.com/books/refactoring.html),
+  2nd edition — a practical guide to improving code through small,
+  behavior-preserving transformations.
+- Robert C. Martin, [*Clean Code: A Handbook of Agile Software
+  Craftsmanship*](https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship-2nd-edition/P200000013239),
+  2nd edition — guidance on writing and improving code that people can
+  understand and maintain.
+- Jack Diederich, [*Stop Writing Classes*](https://us.pycon.org/2012/schedule/presentation/352/),
+  PyCon US 2012 — examples of removing unnecessary classes, exceptions, and
+  modules.
