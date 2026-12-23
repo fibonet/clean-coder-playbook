@@ -16,6 +16,8 @@ Changing one line took a minute. You spend the rest of the morning
 tracing how the two rates are calculated and checking that you've
 changed only one of them.
 
+## What would make this change easier?
+
 Now imagine you open the function that calculates the delivery charge.
 The first thing it does is check whether the customer chose express
 delivery. If so, it returns €15.
