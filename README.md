@@ -33,11 +33,11 @@ To preview the book with [Material for MkDocs](https://squidfunk.github.io/mkdoc
 run this Docker command from the repository root.
 
 ```sh
-docker run --rm -p 127.0.0.1:8000:8000 -v "$PWD:/docs" squidfunk/mkdocs-material:9
+docker run --rm -p 127.0.0.1:9000:8000 -v "$PWD:/docs" squidfunk/mkdocs-material:9
 ```
 
-Open [localhost:8000](http://localhost:8000/). The preview reloads as you edit.
-If port 8000 is busy, use `127.0.0.1:8001:8000` and open [localhost:8001](http://localhost:8001/).
+Open [localhost:9000](http://localhost:9000/). The preview reloads as you edit.
+If port 9000 is busy, use `127.0.0.1:9001:8000` and open [localhost:9001](http://localhost:9001/).
 
 To build the HTML book in `site/` and check for warnings, run the same
 strict build as [GitHub Actions](.github/workflows/pages.yaml).
