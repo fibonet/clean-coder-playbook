@@ -3,6 +3,24 @@
 Software should be easy to understand, easy to verify, and inexpensive to
 change.
 
+You're asked to lower the threshold for free standard delivery from €50 to
+€40. You've never worked on the checkout before, but you soon find the
+line to change. You try a €45 order. Standard delivery is free.
+
+What does express delivery cost now?
+
+It should still cost €15. All the tests pass. You look for the one that
+checks the express rate on orders above the threshold. There isn't one.
+
+Changing one line took a minute. You spend the rest of the morning
+tracing how the two rates are calculated and checking that you've
+changed only one of them.
+
+If you already know how to write a program, this book is about what
+happens when you have to change it. We'll look at how to make the rules
+in your code easy to spot and how to test the behaviour you want to
+leave alone.
+
 This playbook combines the discipline of structured programming with the
 feedback-driven practices of eXtreme Programming:
 
