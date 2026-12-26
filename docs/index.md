@@ -43,9 +43,22 @@ happens when you have to change it. We'll look at how to make the rules
 in your code easy to spot and how to test the behaviour you want to
 leave alone.
 
-The guidance is for engineering judgement, not a catalogue of rituals. Apply
-it in context, challenge it with evidence, and prefer the principle behind a
-rule over mechanical compliance.
+Suppose a colleague asks you to take out the early return. Your team
+allows only one `return` per function.
+
+Say the shop takes payment in several currencies. You work out the
+delivery charge in euros and convert it to the customer's currency
+on the last line. With just one `return`, it's easy to see that no
+order skips the conversion.
+
+What if the shop only takes euros? You set `charge = 15` for express
+delivery and return `charge` at the end of the function. Now you have
+to check that nothing between those two lines makes express delivery
+free.
+
+When you try a rule from this book, put the two versions side by side
+in a code review. What can you see at a glance now? What do you have
+to trace through the code?
 
 ## Where should you start?
 
