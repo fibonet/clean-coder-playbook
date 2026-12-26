@@ -47,17 +47,25 @@ The guidance is for engineering judgement, not a catalogue of rituals. Apply
 it in context, challenge it with evidence, and prefer the principle behind a
 rule over mechanical compliance.
 
-## Explore the Playbook
+## Where should you start?
 
-- [Principles](principles.md) - durable guidance for everyday design and
-  engineering decisions.
-- [JavaScript and TypeScript](guides/javascript.md) - language-specific
-  conventions and examples.
-- [Python](guides/python.md) - language-specific conventions and examples.
+Start with [Principles](principles.md). When you get to “Simplicity”,
+stop at the first version of `shipping_cost`. The shop charges a flat
+rate for delivery. How would you add the €15 express option?
 
-Use the principles when designing code, reviewing changes, and establishing
-team conventions. The language guides turn them into concrete conventions and
-examples for each language.
+Then try the eighth exercise in
+[Object Calisthenics](practices/object-calisthenics-summary.md#8-do-not-use-classes-with-more-than-two-instance-variables).
+You're allowed at most two fields per class. You move the street, city
+and postcode out of `Customer` and into `Address`. Now `Address` breaks
+the rule. Would you split it again?
+
+Here's a change to review. Open
+`shippingCost` in the [JavaScript and TypeScript guide](guides/javascript.md#control-flow)
+or `shipping_cost` in the [Python guide](guides/python.md#control-flow).
+Swap the first two checks.
+
+Can you still order this book as a download without giving a delivery
+address?
 
 > _"Design and programming are human activities; forget that and all is lost."_  
 > Bjarne Stroustrup, 1991
