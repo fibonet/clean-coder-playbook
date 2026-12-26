@@ -1,7 +1,7 @@
 # The Clean Coder's Playbook
 
-Software should be easy to understand, easy to verify, and inexpensive to
-change.
+_Software should be easy to understand, easy to verify, and inexpensive to
+change._
 
 You're asked to lower the threshold for free standard delivery from €50 to
 €40. You've never worked on the checkout before, but you soon find the
