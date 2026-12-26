@@ -38,14 +38,23 @@ Take small steps and run the tests after each one.
 Now write a test for free standard delivery on the same order. Watch it
 fail. Lower the threshold and run both tests again. Both should pass.
 
+Would you now insist that every function return as early as possible?
+
+Suppose the original function had a simple `if` and `else`. One branch
+set the express charge to €15. The other calculated the standard charge.
+The next line returned the result. You could already see that changing
+the threshold wouldn't affect express delivery.
+
+Would you ask a colleague to rewrite it?
+
+That's how I'd like you to read this book. Whenever you come across a
+rule, ask what problem it solves. Then look at the code in front of you.
+Do you have that problem?
+
 If you already know how to write a program, this book is about what
 happens when you have to change it. We'll look at how to make the rules
 in your code easy to spot and how to test the behaviour you want to
 leave alone.
-
-The guidance is for engineering judgement, not a catalogue of rituals. Apply
-it in context, challenge it with evidence, and prefer the principle behind a
-rule over mechanical compliance.
 
 ## Where should you start?
 
