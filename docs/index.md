@@ -49,21 +49,23 @@ rule over mechanical compliance.
 
 ## Where should you start?
 
-Start with [Principles](principles.md). You'll find two versions of
-`submit`. Can either one charge the customer for an empty order?
-How much of each function do you need to read to be sure?
+Start with [Principles](principles.md). When you get to “Simplicity”,
+stop at the first version of `shipping_cost`. The shop charges a flat
+rate for delivery. How would you add the €15 express option?
 
-Then try the second exercise in
-[Object Calisthenics](practices/object-calisthenics-summary.md).
-Take a function you know and rewrite it without `else`. Which version
-would you rather change?
+Then try the eighth exercise in
+[Object Calisthenics](practices/object-calisthenics-summary.md#8-do-not-use-classes-with-more-than-two-instance-variables).
+You're allowed at most two fields per class. You move the street, city
+and postcode out of `Customer` and into `Address`. Now `Address` breaks
+the rule. Would you split it again?
 
-If you're reviewing code that handles payments, go straight to the
-example in your language. The
-[JavaScript and TypeScript](guides/javascript.md) guide uses `switch`
-to decide whether to issue a receipt or report a declined payment.
-In [Python](guides/python.md), see how `match` picks out the transaction
-ID for an approved payment or the reason for a decline.
+Here's a change to review. Open
+`shippingCost` in the [JavaScript and TypeScript guide](guides/javascript.md#control-flow)
+or `shipping_cost` in the [Python guide](guides/python.md#control-flow).
+Swap the first two checks.
+
+Can you still order this book as a download without giving a delivery
+address?
 
 > _"Design and programming are human activities; forget that and all is lost."_  
 > Bjarne Stroustrup, 1991
