@@ -1,0 +1,1382 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kopsha.github.io/clean-coder-playbook/guides/python/">
+      
+      
+        <link rel="prev" href="../javascript/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-9.0.6">
+    
+    
+      
+        <title>Python - The Clean Coder's Playbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.558e4712.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.2505c338.min.css">
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="" data-md-color-accent="">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-clean-coders-playbook" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The Clean Coder&#39;s Playbook" class="md-header__button md-logo" aria-label="The Clean Coder's Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Clean Coder's Playbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Python
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kopsha/clean-coder-playbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The Clean Coder&#39;s Playbook" class="md-nav__button md-logo" aria-label="The Clean Coder's Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    The Clean Coder's Playbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kopsha/clean-coder-playbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../principles/" class="md-nav__link">
+        Principles
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3" type="checkbox" id="__nav_3" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_3" tabindex="0" aria-expanded="false">
+          Practices
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Practices" data-md-level="1">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Practices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practices/object-calisthenics-summary/" class="md-nav__link">
+        Object Calisthenics
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_4" type="checkbox" id="__nav_4" checked>
+      
+      
+      
+        <label class="md-nav__link" for="__nav_4" tabindex="0" aria-expanded="true">
+          Language guides
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Language guides" data-md-level="1">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Language guides
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../javascript/" class="md-nav__link">
+        JavaScript
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          Python
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        Python
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#disclaimer" class="md-nav__link">
+    Disclaimer
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-zen-of-python-by-tim-peters" class="md-nav__link">
+    The Zen of Python, by Tim Peters
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development-standards" class="md-nav__link">
+    Development Standards
+  </a>
+  
+    <nav class="md-nav" aria-label="Development Standards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-design-principles" class="md-nav__link">
+    Python design principles
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    Naming Conventions
+  </a>
+  
+    <nav class="md-nav" aria-label="Naming Conventions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#naming-data-symbols" class="md-nav__link">
+    Naming data symbols
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#naming-behaviour-symbols" class="md-nav__link">
+    Naming behaviour symbols
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    Events
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exceptions" class="md-nav__link">
+    Exceptions
+  </a>
+  
+    <nav class="md-nav" aria-label="Exceptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#name-the-problem-not-the-implementation" class="md-nav__link">
+    Name the problem, not the implementation
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#carry-structured-context" class="md-nav__link">
+    Carry structured context
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    Functions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-flow" class="md-nav__link">
+    Control Flow
+  </a>
+  
+    <nav class="md-nav" aria-label="Control Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keep-the-main-path-visible" class="md-nav__link">
+    Keep the main path visible
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write-conditions-that-reveal-intent" class="md-nav__link">
+    Write conditions that reveal intent
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose-the-right-iteration" class="md-nav__link">
+    Choose the right iteration
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-pattern-matching-for-structure" class="md-nav__link">
+    Use pattern matching for structure
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-exceptional-flow-exceptional" class="md-nav__link">
+    Keep exceptional flow exceptional
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modules-and-packages" class="md-nav__link">
+    Modules and Packages
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-state" class="md-nav__link">
+    Data and State
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comments-and-documentation" class="md-nav__link">
+    Comments and Documentation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    Testing
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backlog-chapters" class="md-nav__link">
+    Backlog Chapters
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    References
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#disclaimer" class="md-nav__link">
+    Disclaimer
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-zen-of-python-by-tim-peters" class="md-nav__link">
+    The Zen of Python, by Tim Peters
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development-standards" class="md-nav__link">
+    Development Standards
+  </a>
+  
+    <nav class="md-nav" aria-label="Development Standards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-design-principles" class="md-nav__link">
+    Python design principles
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    Naming Conventions
+  </a>
+  
+    <nav class="md-nav" aria-label="Naming Conventions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#naming-data-symbols" class="md-nav__link">
+    Naming data symbols
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#naming-behaviour-symbols" class="md-nav__link">
+    Naming behaviour symbols
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    Events
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exceptions" class="md-nav__link">
+    Exceptions
+  </a>
+  
+    <nav class="md-nav" aria-label="Exceptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#name-the-problem-not-the-implementation" class="md-nav__link">
+    Name the problem, not the implementation
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#carry-structured-context" class="md-nav__link">
+    Carry structured context
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    Functions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-flow" class="md-nav__link">
+    Control Flow
+  </a>
+  
+    <nav class="md-nav" aria-label="Control Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keep-the-main-path-visible" class="md-nav__link">
+    Keep the main path visible
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write-conditions-that-reveal-intent" class="md-nav__link">
+    Write conditions that reveal intent
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose-the-right-iteration" class="md-nav__link">
+    Choose the right iteration
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-pattern-matching-for-structure" class="md-nav__link">
+    Use pattern matching for structure
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-exceptional-flow-exceptional" class="md-nav__link">
+    Keep exceptional flow exceptional
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modules-and-packages" class="md-nav__link">
+    Modules and Packages
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-state" class="md-nav__link">
+    Data and State
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comments-and-documentation" class="md-nav__link">
+    Comments and Documentation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    Testing
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backlog-chapters" class="md-nav__link">
+    Backlog Chapters
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    References
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+
+<h1 id="the-clean-coders-playbook">The Clean Coder's Playbook</h1>
+<h5 id="disclaimer">Disclaimer</h5>
+<blockquote>
+<p><em>"I hate code, and I want as little of it as possible in our products."</em> – J.
+Diederich</p>
+</blockquote>
+<p>We do not create value by writing more code; we create value by adding more
+features. This document should therefore be read as guidance for judgement, not
+a catalogue of rituals. Prefer clarity over cleverness, consistency over
+personal taste, and maintainability over short-term convenience. Add code when
+it earns its place; remove it when it no longer does.</p>
+<hr />
+<h2 id="the-zen-of-python-by-tim-peters">The Zen of Python, by Tim Peters</h2>
+<blockquote>
+<p>Beautiful is better than ugly.<br />
+Explicit is better than implicit.<br />
+Simple is better than complex.<br />
+Complex is better than complicated.<br />
+Flat is better than nested.<br />
+Sparse is better than dense.<br />
+Readability counts.<br />
+Special cases aren't special enough to break the rules.<br />
+Although practicality beats purity.<br />
+Errors should never pass silently.<br />
+Unless explicitly silenced.<br />
+In the face of ambiguity, refuse the temptation to guess.<br />
+There should be one-- and preferably only one --obvious way to do it.<br />
+Although that way may not be obvious at first unless you're Dutch.<br />
+Now is better than never.<br />
+Although never is often better than <em>right</em> now.<br />
+If the implementation is hard to explain, it's a bad idea.<br />
+If the implementation is easy to explain, it may be a good idea.<br />
+Namespaces are one honking great idea -- let's do more of those!  </p>
+</blockquote>
+<p>These principles, written by Tim Peters and available by running
+<code>python -m this</code>, set the direction for the rules that follow. Apply them with
+judgement: readability and maintainability matter more than mechanical
+conformance.</p>
+<hr />
+<h2 id="development-standards">Development Standards</h2>
+<p>Standards are useful only when they help developers produce clean, honest, and
+maintainable code. Languages, frameworks, and teams change, so rules must remain
+open to question. The point is discipline, not obedience. Every small decision
+—the name of a variable, the shape of a function, the location of a constant,
+or the boundary of a module—should be made with intent.</p>
+<blockquote>
+<p>Write code a programmer can hold in one mind.<br />
+If you cannot reason about it, you cannot trust it.<br />
+Write for the next programmer.<br />
+Clever code is expensive when nobody can understand it.<br />
+Let one business change require one code change in one place.<br />
+Design for tests.<br />
+Use the language of the domain, not private vocabulary.<br />
+Treat mutable state with suspicion.<br />
+Avoid scattered magic values.<br />
+Give every module, class, and function one reason to exist.<br />
+Delete dead code.<br />
+Before adding a helper, dependency, or abstraction, check whether the codebase already has the answer.<br />
+Leave the code a little cleaner than you found it.  </p>
+</blockquote>
+<h3 id="python-design-principles">Python design principles</h3>
+<ul>
+<li>Support the Python versions declared by the project.</li>
+<li>Follow the project's formatter, linter, type checker, and import conventions.</li>
+<li>Use type annotations for public APIs and other important boundaries.</li>
+<li>Prefer inference for local values when the inferred type is clear and precise.</li>
+<li>Avoid <code>Any</code> where a more useful type can be expressed.</li>
+<li>Accept abstract input types such as <code>Iterable</code> or <code>Mapping</code> when the
+  implementation does not require a concrete collection.</li>
+<li>Return precise, predictable types. Avoid changing return shape according to
+  undocumented conditions.</li>
+<li>Use <code>None</code> deliberately and represent optional values with <code>T | None</code>.</li>
+<li>Narrow broad or optional values as early as practical.</li>
+<li>Prefer small data classes, named tuples, protocols, or typed dictionaries over
+  unstructured dictionaries when the data has a stable shape.</li>
+<li>Use typed fixtures, factories, mocks, and test utilities.</li>
+<li>Do not suppress type-checking or lint errors without documenting why the
+  suppression is necessary.</li>
+<li>Validate data at untyped boundaries. Type annotations do not perform runtime
+  validation.</li>
+<li>Prefer standard-library solutions unless a dependency clearly earns its place.</li>
+</ul>
+<p>Type annotations improve communication, tooling, refactor safety, and long-term
+reliability. They should clarify the design rather than compensate for a
+confusing abstraction.</p>
+<hr />
+<h2 id="naming-conventions">Naming Conventions</h2>
+<p>Names are part of the program. Read a name in the sentence where it will live
+before committing to it.</p>
+<p>Choose names that reveal intent rather than implementation.<br />
+Use the language of the domain, avoid unclear abbreviations, and prefer a longer precise name over a
+short ambiguous one.</p>
+<p>Follow Python's established naming conventions:</p>
+<ul>
+<li>Use <code>snake_case</code> for variables, functions, methods, and modules.</li>
+<li>Use <code>PascalCase</code> for classes and exceptions.</li>
+<li>Use <code>UPPER_SNAKE_CASE</code> for module-level constants.</li>
+<li>Prefix implementation details with a single underscore when they are not part
+  of the public API.</li>
+<li>Do not use double leading underscores merely to indicate privacy. Name
+  mangling exists primarily to avoid accidental clashes in subclasses.</li>
+</ul>
+<h3 id="naming-data-symbols">Naming data symbols</h3>
+<p>Use nouns for variables, constants, attributes, and parameters.<br />
+Collections deserve plural names, and individual elements deserve singular names.</p>
+<pre><code class="language-python">for order in orders:
+    process(order)
+</code></pre>
+<p>Do not encode today's implementation into tomorrow's name. Names such as
+<code>user_dict</code>, <code>user_list</code>, and <code>cached_array</code> become misleading as the design
+evolves. Name the concept, not its current container.</p>
+<p>A boolean should read like a question:</p>
+<pre><code class="language-python">if is_anonymous:
+    ...
+
+if user.has_permission:
+    ...
+
+if order.is_paid:
+    ...
+
+if can_submit:
+    ...
+</code></pre>
+<p>Avoid ambiguous names such as <code>flag</code>, <code>status</code>, <code>data</code>, <code>obj</code>, or <code>result</code> when
+they do not explain their purpose.</p>
+<p>Introduce explanatory symbols when they make the code clearer:</p>
+<pre><code class="language-python">out_of_stock_products = [
+    product for product in products if product.stock &lt;= 0
+]
+
+for product in out_of_stock_products:
+    mark_as_unavailable(product)
+</code></pre>
+<p>Every name should earn its place. If replacing it with <code>thing</code> changes nothing,
+the name communicates nothing.</p>
+<h3 id="naming-behaviour-symbols">Naming behaviour symbols</h3>
+<p>Function and method names should use expressive verbs that describe their
+effect. Prefer <code>discard_inactive_connections</code> over
+<code>inactive_connections_cleanup</code>.</p>
+<pre><code class="language-python">get_product_price()
+format_currency()
+build_search_payload()
+</code></pre>
+<p>Use <code>get_</code> for an operation that retrieves or computes a value, not
+automatically for every property access. Use <code>is_</code>, <code>has_</code>, <code>can_</code>, or
+<code>should_</code> when they make a boolean result read naturally.</p>
+<p>A name should fit wherever it appears: in assignments, conditions, loops,
+logging context, and function calls. Read those expressions aloud. If they
+sound unnatural, rename the symbol.</p>
+<pre><code class="language-python">pending_statuses = {
+    OrderStatus.OPEN,
+    OrderStatus.PROCESSING,
+    OrderStatus.AWAITING_PAYMENT,
+}
+
+pending_orders = [
+    order for order in orders if order.status in pending_statuses
+]
+
+for order in pending_orders:
+    process(order)
+</code></pre>
+<hr />
+<h2 id="events">Events</h2>
+<p>An event names something that happened, not something that should happen.
+Events describe facts; commands describe intent.</p>
+<pre><code class="language-python"># Events
+order_placed
+payment_authorized
+email_sent
+user_signed_in
+
+# Commands
+place_order
+authorize_payment
+send_email
+sign_in_user
+</code></pre>
+<p>Prefer the past tense for events:</p>
+<pre><code class="language-python">user_created
+order_cancelled
+payment_failed
+cache_invalidated
+</code></pre>
+<p>Avoid imperative names such as <code>create_user_event</code> and vague names such as
+<code>completed</code>, <code>success</code>, or <code>updated</code>. An event should still make sense when it
+appears alone in a log.</p>
+<p>Include the business concept in the name:</p>
+<pre><code class="language-python">checkout_completed
+inventory_reserved
+refund_issued
+</code></pre>
+<p>Use an <code>Event</code> suffix only when it distinguishes an event type from another
+domain concept. Do not add it mechanically.</p>
+<hr />
+<h2 id="exceptions">Exceptions</h2>
+<p>An exception should answer one question:</p>
+<blockquote>
+<p>What prevented the operation from succeeding?</p>
+</blockquote>
+<p>It should not merely describe where the code happened to raise it.</p>
+<p>Catch the narrowest exception you can handle. Never use a bare <code>except</code>, and do
+not catch <code>Exception</code> unless you are at a deliberate boundary where failures
+are logged, translated, or isolated. Do not silently discard exceptions.</p>
+<p>Use exceptions for exceptional failure, not ordinary branching. When absence or
+failure is an expected outcome, consider returning <code>None</code>, a result object, or
+another explicit domain value.</p>
+<h3 id="name-the-problem-not-the-implementation">Name the problem, not the implementation</h3>
+<p>Good:</p>
+<pre><code class="language-python">class ProductNotFound(Exception):
+    ...
+
+
+class PaymentDeclined(Exception):
+    ...
+
+
+class SessionExpired(Exception):
+    ...
+</code></pre>
+<p>Poor:</p>
+<pre><code class="language-python">class ServiceError(Exception):
+    ...
+
+
+class HelperError(Exception):
+    ...
+</code></pre>
+<p>The poor names describe a technical location rather than the problem.</p>
+<p>End exception class names with <code>Error</code> when doing so makes their role clear and
+matches standard Python practice. Use an existing built-in exception when its
+meaning is accurate; create a domain exception when callers need domain-specific
+handling or context.</p>
+<h3 id="carry-structured-context">Carry structured context</h3>
+<p>Use the exception name for the category and attributes for details:</p>
+<pre><code class="language-python">from typing import Literal
+
+
+PaymentFailureReason = Literal[
+    &quot;declined&quot;,
+    &quot;expired_card&quot;,
+    &quot;insufficient_funds&quot;,
+]
+
+
+class PaymentFailed(Exception):
+    def __init__(
+        self,
+        message: str,
+        *,
+        reason: PaymentFailureReason,
+    ) -&gt; None:
+        super().__init__(message)
+        self.reason = reason
+</code></pre>
+<p>Do not create an exception class for every sentence. Create distinct types
+around decisions callers genuinely need to make.</p>
+<p>Preserve the original cause when translating exceptions:</p>
+<pre><code class="language-python">try:
+    payment_gateway.charge(payment)
+except GatewayDeclinedError as error:
+    raise PaymentDeclinedError(payment.id) from error
+</code></pre>
+<hr />
+<h2 id="functions">Functions</h2>
+<p>Give each function one clear responsibility and keep it at one level of
+abstraction. Prefer small functions, but do not split cohesive logic merely to
+satisfy a line-count rule.</p>
+<ul>
+<li>Keep parameter lists focused. Introduce a meaningful object when several
+  parameters travel together.</li>
+<li>Prefer keyword-only parameters when positional arguments would be unclear.</li>
+<li>Avoid mutable default arguments.</li>
+<li>Return early when a guard clause makes the main path easier to see.</li>
+<li>Separate pure calculation from input/output where practical.</li>
+<li>Make side effects visible in the function's name or API.</li>
+<li>Do not use <code>*args</code> and <code>**kwargs</code> to hide an unclear interface.</li>
+</ul>
+<pre><code class="language-python">def add_item(
+    order: Order,
+    product: Product,
+    *,
+    quantity: int = 1,
+) -&gt; Order:
+    if quantity &lt;= 0:
+        raise ValueError(&quot;quantity must be positive&quot;)
+
+    return order.with_item(product, quantity=quantity)
+</code></pre>
+<hr />
+<h2 id="control-flow">Control Flow</h2>
+<p>Structured programming builds behaviour from three basic control structures:</p>
+<ol>
+<li><strong>Sequence</strong> — execute operations in a clear order.</li>
+<li><strong>Selection</strong> — choose a path with <code>if</code>, <code>elif</code>, <code>else</code>, or <code>match</code>.</li>
+<li><strong>Iteration</strong> — repeat behaviour with <code>for</code> or <code>while</code>.</li>
+</ol>
+<p>Compose these structures through functions instead of arbitrary jumps or hidden
+transfers of control. A reader should be able to determine what executes next
+from the code immediately in view.</p>
+<p>Each block should have one clear entry point. Prefer normal completion, guard
+clauses, <code>return</code>, <code>break</code>, and <code>continue</code> over state flags that indirectly
+control later behaviour. Multiple returns are acceptable when they make the
+paths explicit and keep the main path clear.</p>
+<pre><code class="language-python">def shipping_cost(order: Order) -&gt; Decimal:
+    if order.is_digital:
+        return Decimal(&quot;0&quot;)
+
+    if order.destination is None:
+        raise MissingDestination
+
+    return rate_for(order.destination, order.weight)
+</code></pre>
+<p>Do not force a function into a single return statement when doing so requires
+extra mutation, flags, or nesting.</p>
+<h3 id="keep-the-main-path-visible">Keep the main path visible</h3>
+<p>Handle invalid input, exceptional states, and trivial cases early. Guard clauses
+prevent the main behaviour from drifting deeper into nested blocks.</p>
+<p>Prefer:</p>
+<pre><code class="language-python">def submit(order: Order) -&gt; Receipt:
+    if order.is_empty:
+        raise EmptyOrder
+
+    if not order.customer.can_purchase:
+        raise PurchaseNotAllowed
+
+    payment = collect_payment(order)
+    return create_receipt(order, payment)
+</code></pre>
+<p>Avoid:</p>
+<pre><code class="language-python">def submit(order: Order) -&gt; Receipt:
+    if not order.is_empty:
+        if order.customer.can_purchase:
+            payment = collect_payment(order)
+            return create_receipt(order, payment)
+        raise PurchaseNotAllowed
+    raise EmptyOrder
+</code></pre>
+<p>Deep nesting is a design signal, not merely a formatting problem. Simplify the
+condition, return early, extract cohesive behaviour, or reconsider the data
+model before adding another level.</p>
+<h3 id="write-conditions-that-reveal-intent">Write conditions that reveal intent</h3>
+<p>Give a complex condition a domain name when that name explains the decision.</p>
+<pre><code class="language-python">is_eligible_for_refund = (
+    order.is_paid
+    and not order.is_refunded
+    and order.age &lt;= REFUND_WINDOW
+)
+
+if is_eligible_for_refund:
+    issue_refund(order)
+</code></pre>
+<ul>
+<li>Prefer positive conditions when they are easier to understand.</li>
+<li>Avoid comparing booleans explicitly with <code>True</code> or <code>False</code>.</li>
+<li>Use <code>is None</code> and <code>is not None</code> for absence.</li>
+<li>Do not rely on truthiness when empty, zero, and absent have different meanings.</li>
+<li>Keep side effects out of conditions.</li>
+<li>Extract a named predicate when several boolean operators obscure the decision.</li>
+<li>Use <code>any()</code> and <code>all()</code> when they express a collection-wide question directly.</li>
+</ul>
+<p>Ternary expressions are appropriate for one small choice:</p>
+<pre><code class="language-python">label = &quot;active&quot; if account.is_active else &quot;inactive&quot;
+</code></pre>
+<p>Use a normal conditional when either branch performs work, contains another
+condition, or is difficult to scan.</p>
+<h3 id="choose-the-right-iteration">Choose the right iteration</h3>
+<p>Use <code>for</code> when iterating over a collection or iterable. Use <code>while</code> when
+repetition is controlled by a changing condition.</p>
+<pre><code class="language-python">for order in pending_orders:
+    process(order)
+</code></pre>
+<ul>
+<li>Iterate over values directly instead of managing indexes unnecessarily.</li>
+<li>Use <code>enumerate()</code> when both an index and value are required.</li>
+<li>Use <code>zip()</code> when related iterables should be traversed together.</li>
+<li>Use <code>break</code> when the required result has been found.</li>
+<li>Use <code>continue</code> for a small guard that keeps the loop body clear.</li>
+<li>Avoid modifying a collection while iterating over it unless the behaviour is
+  explicit and safe.</li>
+<li>Ensure every <code>while</code> loop makes visible progress toward termination.</li>
+</ul>
+<p>Comprehensions should perform a clear transformation or filter. Prefer a normal
+loop when a comprehension contains multiple conditions, side effects, or logic
+that needs explanation.</p>
+<pre><code class="language-python">paid_order_ids = [
+    order.id
+    for order in orders
+    if order.is_paid
+]
+</code></pre>
+<h3 id="use-pattern-matching-for-structure">Use pattern matching for structure</h3>
+<p>Use <code>match</code> when selecting behaviour by the structure of data or a closed set of
+well-defined cases. Prefer <code>if</code> and <code>elif</code> for ranges, unrelated predicates, or
+simple boolean decisions.</p>
+<pre><code class="language-python">match payment_result:
+    case {&quot;status&quot;: &quot;approved&quot;, &quot;transaction_id&quot;: transaction_id}:
+        return create_receipt(transaction_id)
+    case {&quot;status&quot;: &quot;declined&quot;, &quot;reason&quot;: reason}:
+        raise PaymentDeclined(reason)
+</code></pre>
+<p>Make the expected cases explicit. Add a catch-all case only when unknown values
+can be handled meaningfully; do not use it to hide an incomplete domain model.</p>
+<h3 id="keep-exceptional-flow-exceptional">Keep exceptional flow exceptional</h3>
+<p>Exceptions transfer control beyond the current statement, so use them
+deliberately.</p>
+<ul>
+<li>Keep <code>try</code> blocks as narrow as practical.</li>
+<li>Catch only exceptions the current scope can handle or translate.</li>
+<li>Use <code>else</code> for work that should run only when the <code>try</code> block succeeds.</li>
+<li>Use <code>finally</code> or a context manager for cleanup that must always occur.</li>
+<li>Never use exceptions as a substitute for an ordinary loop or conditional.</li>
+</ul>
+<p>Context managers make resource-related control flow explicit:</p>
+<pre><code class="language-python">with repository.transaction() as transaction:
+    transaction.save(order)
+</code></pre>
+<p>The structure should tell the story: establish the preconditions, perform the
+work, and make every exit path deliberate.</p>
+<hr />
+<h2 id="modules-and-packages">Modules and Packages</h2>
+<p>Use lowercase <code>snake_case</code> for Python module and package names:</p>
+<pre><code class="language-text">product_card.py
+mobile_navigation.py
+payment_processing/
+</code></pre>
+<p>Names should be descriptive and predictable. Keep code that changes together
+close together, and organize packages around features or domain responsibilities
+rather than technical type hierarchies.</p>
+<p>Avoid catch-all modules such as <code>utils.py</code>, <code>helpers.py</code>, <code>constants.py</code>, or
+<code>types.py</code>. A focused module name should explain what belongs inside it.</p>
+<p>Start with a module that serves one clear purpose. Split it when it becomes
+difficult to understand, preserving cohesion rather than applying an arbitrary
+line limit.</p>
+<p>Keep package initialization lightweight. Avoid import-time side effects and
+surprising work in <code>__init__.py</code>.</p>
+<p>Treat a leading underscore as the signal for non-public modules and symbols.
+Define <code>__all__</code> only when an explicit export list improves the package API.</p>
+<hr />
+<h2 id="data-and-state">Data and State</h2>
+<p>Prefer immutable values when they reduce the number of states a reader must
+track. Mutation is acceptable when it is local, explicit, and simpler than
+copying.</p>
+<ul>
+<li>Use a data class for a record with a stable named structure.</li>
+<li>Consider <code>frozen=True</code> when instances represent values.</li>
+<li>Do not use a class when a function or simple data structure communicates the
+  design better.</li>
+<li>Avoid shared mutable global state.</li>
+<li>Return new collections when mutating an input would surprise the caller.</li>
+<li>Use properties for inexpensive attribute-like access, not hidden network,
+  database, or otherwise costly operations.</li>
+</ul>
+<pre><code class="language-python">from dataclasses import dataclass
+from decimal import Decimal
+
+
+@dataclass(frozen=True, slots=True)
+class Money:
+    amount: Decimal
+    currency: str
+</code></pre>
+<hr />
+<h2 id="comments-and-documentation">Comments and Documentation</h2>
+<p>Code should explain what it does. Comments should explain why a decision exists,
+identify a non-obvious constraint, or preserve context that cannot be expressed
+in code.</p>
+<ul>
+<li>Keep comments accurate or remove them.</li>
+<li>Do not narrate straightforward code.</li>
+<li>Document public APIs according to the project's docstring convention.</li>
+<li>Describe externally visible behavior, parameters, return values, raised
+  exceptions, and important side effects where they are not already obvious.</li>
+<li>Give TODOs an owner or issue reference when the project workflow supports it.</li>
+<li>Never leave commented-out code; version control already preserves history.</li>
+</ul>
+<hr />
+<h2 id="testing">Testing</h2>
+<p>Tests are executable descriptions of behavior.</p>
+<ul>
+<li>Name tests after the behavior and condition they verify.</li>
+<li>Follow Arrange–Act–Assert when it improves readability, without adding
+  ceremonial comments.</li>
+<li>Test public behavior rather than private implementation details.</li>
+<li>Prefer small, typed fixtures and factories.</li>
+<li>Mock at system boundaries, not every collaborator.</li>
+<li>Keep tests deterministic. Control time, randomness, environment, and external
+  services explicitly.</li>
+<li>Assert the important outcome, not every incidental detail.</li>
+<li>Add a regression test when fixing a defect when practical.</li>
+</ul>
+<pre><code class="language-python">def test_checkout_rejects_an_expired_coupon() -&gt; None:
+    order = order_with_coupon(expires_on=date(2025, 1, 1))
+
+    with pytest.raises(InvalidCouponError):
+        checkout(order, today=date(2025, 1, 2))
+</code></pre>
+<hr />
+<h2 id="backlog-chapters">Backlog Chapters</h2>
+<p>These sections remain to be developed as the standards evolve:</p>
+<ul>
+<li>[ ] Async Python — task ownership, cancellation, timeouts, blocking work, and
+      structured concurrency.</li>
+<li>[ ] Resource management — context managers, cleanup, files, connections, and
+      transaction boundaries.</li>
+<li>[ ] Imports and dependency direction — absolute versus relative imports,
+      circular dependencies, and package boundaries.</li>
+<li>[ ] Logging and observability — structured context, levels, tracing, and
+      exception reporting.</li>
+<li>[ ] Configuration — environment variables, secrets, validation, and startup
+      failures.</li>
+<li>[ ] Persistence — transaction scope, query boundaries, migrations, and domain
+      mapping.</li>
+<li>[ ] Concurrency — threads, processes, synchronization, and shared state.</li>
+<li>[ ] Security — input validation, serialization, subprocesses, paths, and
+      dependency hygiene.</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://peps.python.org/pep-0008/">PEP 8 — Style Guide for Python Code</a></li>
+<li><a href="https://peps.python.org/pep-0020/">PEP 20 — The Zen of Python</a></li>
+<li><a href="https://docs.python.org/3/library/typing.html">Python typing documentation</a></li>
+<li><a href="https://docs.python.org/3/tutorial/errors.html">Python exceptions documentation</a></li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.e5c33ebb.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.51d95adb.min.js"></script>
+      
+    
+  </body>
+</html>

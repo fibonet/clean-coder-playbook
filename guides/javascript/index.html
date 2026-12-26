@@ -1,0 +1,1584 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kopsha.github.io/clean-coder-playbook/guides/javascript/">
+      
+      
+        <link rel="prev" href="../../practices/object-calisthenics-summary/">
+      
+      
+        <link rel="next" href="../python/">
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-9.0.6">
+    
+    
+      
+        <title>JavaScript - The Clean Coder's Playbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.558e4712.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.2505c338.min.css">
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="" data-md-color-accent="">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-clean-coders-playbook" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The Clean Coder&#39;s Playbook" class="md-header__button md-logo" aria-label="The Clean Coder's Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Clean Coder's Playbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              JavaScript
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kopsha/clean-coder-playbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The Clean Coder&#39;s Playbook" class="md-nav__button md-logo" aria-label="The Clean Coder's Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    The Clean Coder's Playbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kopsha/clean-coder-playbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../principles/" class="md-nav__link">
+        Principles
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3" type="checkbox" id="__nav_3" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_3" tabindex="0" aria-expanded="false">
+          Practices
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Practices" data-md-level="1">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Practices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practices/object-calisthenics-summary/" class="md-nav__link">
+        Object Calisthenics
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_4" type="checkbox" id="__nav_4" checked>
+      
+      
+      
+        <label class="md-nav__link" for="__nav_4" tabindex="0" aria-expanded="true">
+          Language guides
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Language guides" data-md-level="1">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Language guides
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          JavaScript
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        JavaScript
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#disclaimer" class="md-nav__link">
+    Disclaimer
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-zen-of-javascript" class="md-nav__link">
+    The Zen of JavaScript
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development-standards" class="md-nav__link">
+    Development Standards
+  </a>
+  
+    <nav class="md-nav" aria-label="Development Standards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#javascript-design-principles" class="md-nav__link">
+    JavaScript design principles
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typescript" class="md-nav__link">
+    TypeScript
+  </a>
+  
+    <nav class="md-nav" aria-label="TypeScript">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compiler-configuration" class="md-nav__link">
+    Compiler configuration
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-boundaries" class="md-nav__link">
+    Type boundaries
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-design" class="md-nav__link">
+    Type design
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suppressions-and-third-party-types" class="md-nav__link">
+    Suppressions and third-party types
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    Naming Conventions
+  </a>
+  
+    <nav class="md-nav" aria-label="Naming Conventions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#naming-data-symbols" class="md-nav__link">
+    Naming data symbols
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#naming-behaviour-symbols" class="md-nav__link">
+    Naming behaviour symbols
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    Events
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    Errors
+  </a>
+  
+    <nav class="md-nav" aria-label="Errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#name-the-problem-not-the-implementation" class="md-nav__link">
+    Name the problem, not the implementation
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#carry-structured-context" class="md-nav__link">
+    Carry structured context
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    Functions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-flow" class="md-nav__link">
+    Control Flow
+  </a>
+  
+    <nav class="md-nav" aria-label="Control Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keep-the-main-path-visible" class="md-nav__link">
+    Keep the main path visible
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write-conditions-that-reveal-intent" class="md-nav__link">
+    Write conditions that reveal intent
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose-the-right-iteration" class="md-nav__link">
+    Choose the right iteration
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-switch-for-one-discriminant" class="md-nav__link">
+    Use switch for one discriminant
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-exceptional-flow-exceptional" class="md-nav__link">
+    Keep exceptional flow exceptional
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modules-and-packages" class="md-nav__link">
+    Modules and Packages
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-state" class="md-nav__link">
+    Data and State
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asynchronous-code" class="md-nav__link">
+    Asynchronous Code
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comments-and-documentation" class="md-nav__link">
+    Comments and Documentation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    Testing
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backlog-chapters" class="md-nav__link">
+    Backlog Chapters
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    References
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python/" class="md-nav__link">
+        Python
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#disclaimer" class="md-nav__link">
+    Disclaimer
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-zen-of-javascript" class="md-nav__link">
+    The Zen of JavaScript
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development-standards" class="md-nav__link">
+    Development Standards
+  </a>
+  
+    <nav class="md-nav" aria-label="Development Standards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#javascript-design-principles" class="md-nav__link">
+    JavaScript design principles
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typescript" class="md-nav__link">
+    TypeScript
+  </a>
+  
+    <nav class="md-nav" aria-label="TypeScript">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compiler-configuration" class="md-nav__link">
+    Compiler configuration
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-boundaries" class="md-nav__link">
+    Type boundaries
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type-design" class="md-nav__link">
+    Type design
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suppressions-and-third-party-types" class="md-nav__link">
+    Suppressions and third-party types
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-conventions" class="md-nav__link">
+    Naming Conventions
+  </a>
+  
+    <nav class="md-nav" aria-label="Naming Conventions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#naming-data-symbols" class="md-nav__link">
+    Naming data symbols
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#naming-behaviour-symbols" class="md-nav__link">
+    Naming behaviour symbols
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    Events
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    Errors
+  </a>
+  
+    <nav class="md-nav" aria-label="Errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#name-the-problem-not-the-implementation" class="md-nav__link">
+    Name the problem, not the implementation
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#carry-structured-context" class="md-nav__link">
+    Carry structured context
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    Functions
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-flow" class="md-nav__link">
+    Control Flow
+  </a>
+  
+    <nav class="md-nav" aria-label="Control Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#keep-the-main-path-visible" class="md-nav__link">
+    Keep the main path visible
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write-conditions-that-reveal-intent" class="md-nav__link">
+    Write conditions that reveal intent
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose-the-right-iteration" class="md-nav__link">
+    Choose the right iteration
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#use-switch-for-one-discriminant" class="md-nav__link">
+    Use switch for one discriminant
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-exceptional-flow-exceptional" class="md-nav__link">
+    Keep exceptional flow exceptional
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modules-and-packages" class="md-nav__link">
+    Modules and Packages
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-state" class="md-nav__link">
+    Data and State
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asynchronous-code" class="md-nav__link">
+    Asynchronous Code
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comments-and-documentation" class="md-nav__link">
+    Comments and Documentation
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    Testing
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backlog-chapters" class="md-nav__link">
+    Backlog Chapters
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    References
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+
+<h1 id="the-clean-coders-playbook">The Clean Coder's Playbook</h1>
+<h5 id="disclaimer">Disclaimer</h5>
+<blockquote>
+<p><em>"I hate code, and I want as little of it as possible in our products."</em> – J.
+Diederich</p>
+</blockquote>
+<p>We do not create value by writing more code; we create value by adding more
+features. This document should therefore be read as guidance for judgement, not
+a catalogue of rituals. Prefer clarity over cleverness, consistency over
+personal taste, and maintainability over short-term convenience. Add code when
+it earns its place; remove it when it no longer does.</p>
+<hr />
+<h2 id="the-zen-of-javascript">The Zen of JavaScript</h2>
+<blockquote>
+<p>Readability counts.<br />
+Explicit intent is better than hidden behaviour.<br />
+Simple control flow is better than clever syntax.<br />
+Predictable state is better than convenient mutation.<br />
+A small module with a clear purpose is better than a universal helper.<br />
+Data should have one unsurprising shape.<br />
+Errors should carry context and should never disappear silently.<br />
+Asynchrony should be visible, owned, and cancellable when practical.<br />
+Dependencies should earn their place.<br />
+Compatibility should be deliberate, not accidental.<br />
+The platform is a dependency; know which platform you target.<br />
+If an abstraction is hard to explain, reconsider it.  </p>
+</blockquote>
+<p>These are working principles rather than language doctrine. JavaScript permits
+many styles; a codebase should deliberately choose a small, coherent subset.</p>
+<hr />
+<h2 id="development-standards">Development Standards</h2>
+<p>Standards are useful only when they help developers produce clean, honest, and
+maintainable code. Languages, runtimes, and teams change, so rules must remain
+open to question. The point is discipline, not obedience. Every small decision
+—the name of a variable, the shape of a function, the location of a constant,
+or the boundary of a module—should be made with intent.</p>
+<blockquote>
+<p>Write code a programmer can hold in one mind.<br />
+If you cannot reason about it, you cannot trust it.<br />
+Write for the next programmer.<br />
+Clever code is expensive when nobody can understand it.<br />
+Let one business change require one code change in one place.<br />
+Design for tests.<br />
+Use the language of the domain, not private vocabulary.<br />
+Treat mutable state with suspicion.<br />
+Avoid scattered magic values.<br />
+Give every module, class, and function one reason to exist.<br />
+Delete dead code.<br />
+Before adding a helper, dependency, or abstraction, check whether the codebase already has the answer.<br />
+Leave the code a little cleaner than you found it.  </p>
+</blockquote>
+<h3 id="javascript-design-principles">JavaScript design principles</h3>
+<ul>
+<li>Declare the supported runtimes and language targets.</li>
+<li>Follow the project's formatter, linter, module, and import conventions.</li>
+<li>Prefer <code>const</code>; use <code>let</code> only when reassignment communicates necessary state.</li>
+<li>Never use <code>var</code>.</li>
+<li>Use strict equality (<code>===</code> and <code>!==</code>) unless coercive comparison is
+  intentional and documented.</li>
+<li>Prefer ESM for new code unless the target environment requires another module
+  system.</li>
+<li>Keep module initialization cheap and free of surprising side effects.</li>
+<li>Prefer platform and standard-library capabilities unless a dependency clearly
+  earns its place.</li>
+<li>Validate data at external boundaries. Values from requests, storage,
+  environment variables, and third-party services are untrusted.</li>
+<li>Use modern syntax when it improves clarity, not merely because it is shorter.</li>
+<li>Avoid modifying built-in prototypes and shared global state.</li>
+<li>Make runtime-specific APIs and assumptions visible at module boundaries.</li>
+</ul>
+<hr />
+<h2 id="typescript">TypeScript</h2>
+<p>TypeScript should make contracts and invariants visible. It should guide the
+design rather than obscure it.</p>
+<h3 id="compiler-configuration">Compiler configuration</h3>
+<ul>
+<li>Enable <code>strict</code>.</li>
+<li>Adopt additional safety options appropriate to the project, such as
+  <code>noUncheckedIndexedAccess</code> and <code>exactOptionalPropertyTypes</code>.</li>
+<li>Keep emitted modules and module resolution aligned with the actual runtime.</li>
+<li>Do not weaken the project configuration to accommodate one difficult module.</li>
+<li>Check source and test code with the same seriousness.</li>
+</ul>
+<h3 id="type-boundaries">Type boundaries</h3>
+<ul>
+<li>Require explicit types at public APIs and important system boundaries.</li>
+<li>Prefer inference for local values when the inferred type is clear and precise.</li>
+<li>Validate unknown runtime input before treating it as a domain type.</li>
+<li>Accept the broadest useful input and return the narrowest truthful output.</li>
+<li>Model optional values deliberately; do not use <code>null</code> and <code>undefined</code>
+  interchangeably without a convention.</li>
+<li>Narrow broad or optional values as early as practical.</li>
+<li>Use <code>unknown</code> for values whose shape is not yet known.</li>
+<li>Avoid <code>any</code>. When it is unavoidable, contain it at a boundary and document
+  why it is safe.</li>
+</ul>
+<pre><code class="language-ts">function parseOrder(value: unknown): Order {
+  if (!isOrder(value)) {
+    throw new InvalidOrderError(&quot;Order payload is invalid&quot;);
+  }
+
+  return value;
+}
+</code></pre>
+<h3 id="type-design">Type design</h3>
+<ul>
+<li>Prefer unions that model real alternatives over broad bags of optional
+  properties.</li>
+<li>Use discriminated unions when behavior depends on a finite set of states.</li>
+<li>Introduce generics only when they remove duplication or enforce a useful
+  relationship between values.</li>
+<li>Prefer structural contracts over inheritance hierarchies.</li>
+<li>Use <code>interface</code> for extendable object contracts and <code>type</code> for unions,
+  aliases, and compositions; follow the local convention when either works.</li>
+<li>Use <code>readonly</code> where it communicates an invariant.</li>
+<li>Avoid type assertions. Prove or validate the type when practical.</li>
+<li>Do not use enums automatically. Consider literal unions or <code>as const</code> objects
+  when their runtime behavior is a better fit.</li>
+</ul>
+<pre><code class="language-ts">type PaymentResult =
+  | { status: &quot;approved&quot;; transactionId: string }
+  | { status: &quot;declined&quot;; reason: DeclineReason };
+
+function receiptFor(result: PaymentResult): Receipt | null {
+  if (result.status === &quot;declined&quot;) {
+    return null;
+  }
+
+  return buildReceipt(result.transactionId);
+}
+</code></pre>
+<h3 id="suppressions-and-third-party-types">Suppressions and third-party types</h3>
+<ul>
+<li>Avoid <code>@ts-ignore</code>.</li>
+<li>Use <code>@ts-expect-error</code> only for a known, intentional incompatibility and
+  include a concise explanation.</li>
+<li>Prefer correcting or augmenting inaccurate third-party declarations over
+  spreading assertions through the codebase.</li>
+<li>Remove suppressions when the underlying limitation no longer exists.</li>
+<li>Use typed fixtures, factories, mocks, and test utilities.</li>
+</ul>
+<p>Type safety improves communication, tooling, refactor safety, and long-term
+reliability. A type that cannot be understood quickly is still a liability.</p>
+<hr />
+<h2 id="naming-conventions">Naming Conventions</h2>
+<p>Names are part of the program. Read a name in the sentence where it will live
+before committing to it.<br />
+Choose names that reveal intent rather than implementation.<br />
+Use the language of the domain, avoid unclear abbreviations, and prefer a longer
+precise name over a short ambiguous one.</p>
+<p>Follow these conventions:</p>
+<ul>
+<li>Use <code>camelCase</code> for variables, functions, methods, and object properties.</li>
+<li>Use <code>PascalCase</code> for classes and constructor functions.</li>
+<li>Use <code>UPPER_SNAKE_CASE</code> only for genuine module-level constants.</li>
+<li>Use kebab-case for module file names.</li>
+<li>Use private class fields (<code>#field</code>) when language-enforced privacy is useful.</li>
+<li>Do not prefix ordinary implementation details with underscores unless the
+  project or an external API requires it.</li>
+</ul>
+<h3 id="naming-data-symbols">Naming data symbols</h3>
+<p>Use nouns for variables, constants, properties, and parameters.<br />
+Collections deserve plural names, and individual elements deserve singular
+names.</p>
+<pre><code class="language-js">for (const order of orders) {
+  process(order);
+}
+</code></pre>
+<p>Do not encode today's implementation into tomorrow's name. Names such as
+<code>userMap</code>, <code>userArray</code>, and <code>cachedList</code> become misleading as the design evolves.
+Name the concept, not its current container.</p>
+<p>A boolean should read like a question:</p>
+<pre><code class="language-js">if (isAnonymous) {
+  // ...
+}
+
+if (user.hasPermission) {
+  // ...
+}
+
+if (order.isPaid) {
+  // ...
+}
+
+if (canSubmit) {
+  // ...
+}
+</code></pre>
+<p>Avoid ambiguous names such as <code>flag</code>, <code>status</code>, <code>data</code>, <code>obj</code>, or <code>result</code> when
+they do not explain their purpose.</p>
+<p>Introduce explanatory symbols when they make the code clearer:</p>
+<pre><code class="language-js">const outOfStockProducts = products.filter((product) =&gt; product.stock &lt;= 0);
+
+for (const product of outOfStockProducts) {
+  markAsUnavailable(product);
+}
+</code></pre>
+<p>Every name should earn its place. If replacing it with <code>thing</code> changes nothing,
+the name communicates nothing.</p>
+<h3 id="naming-behaviour-symbols">Naming behaviour symbols</h3>
+<p>Function and method names should use expressive verbs that describe their
+effect. Prefer <code>discardInactiveConnections</code> over
+<code>inactiveConnectionsCleanup</code>.</p>
+<pre><code class="language-js">getProductPrice();
+formatCurrency();
+buildSearchPayload();
+</code></pre>
+<p>Use <code>get</code> for an operation that retrieves or computes a value, not automatically
+for every property access. Use <code>is</code>, <code>has</code>, <code>can</code>, or <code>should</code> when they make a
+boolean result read naturally.</p>
+<p>A name should fit wherever it appears: in assignments, conditions, loops,
+logging context, and function calls. Read those expressions aloud. If they
+sound unnatural, rename the symbol.</p>
+<pre><code class="language-js">const pendingStatuses = new Set([
+  OrderStatus.Open,
+  OrderStatus.Processing,
+  OrderStatus.AwaitingPayment,
+]);
+
+const pendingOrders = orders.filter((order) =&gt;
+  pendingStatuses.has(order.status),
+);
+
+for (const order of pendingOrders) {
+  process(order);
+}
+</code></pre>
+<hr />
+<h2 id="events">Events</h2>
+<p>An event names something that happened, not something that should happen.
+Events describe facts; commands describe intent.</p>
+<pre><code class="language-js">// Events
+orderPlaced;
+paymentAuthorized;
+emailSent;
+userSignedIn;
+
+// Commands
+placeOrder;
+authorizePayment;
+sendEmail;
+signInUser;
+</code></pre>
+<p>Prefer the past tense for events:</p>
+<pre><code class="language-js">userCreated;
+orderCancelled;
+paymentFailed;
+cacheInvalidated;
+</code></pre>
+<p>Avoid imperative names such as <code>createUserEvent</code> and vague names such as
+<code>completed</code>, <code>success</code>, or <code>updated</code>. An event should still make sense when it
+appears alone in a log.</p>
+<p>Include the business concept in the name:</p>
+<pre><code class="language-js">checkoutCompleted;
+inventoryReserved;
+refundIssued;
+</code></pre>
+<p>Use an <code>Event</code> suffix only when it distinguishes an event type from another
+domain concept. Do not add it mechanically.</p>
+<hr />
+<h2 id="errors">Errors</h2>
+<p>An error should answer one question:</p>
+<blockquote>
+<p>What prevented the operation from succeeding?</p>
+</blockquote>
+<p>It should not merely describe where the code happened to throw it.</p>
+<p>Catch only errors that can be handled meaningfully. At application boundaries,
+failures may be logged, translated, or isolated. Never silently discard them.</p>
+<p>Use errors for exceptional failure, not ordinary branching. When absence or
+failure is an expected outcome, consider returning <code>null</code>, a result object, or
+another explicit domain value.</p>
+<h3 id="name-the-problem-not-the-implementation">Name the problem, not the implementation</h3>
+<p>Good:</p>
+<pre><code class="language-js">class ProductNotFound extends Error {}
+class PaymentDeclined extends Error {}
+class SessionExpired extends Error {}
+</code></pre>
+<p>Poor:</p>
+<pre><code class="language-js">class ServiceError extends Error {}
+class HelperError extends Error {}
+</code></pre>
+<p>The poor names describe a technical location rather than the problem.</p>
+<p>End error class names with <code>Error</code> only if it makes sense. A name like
+<code>ProductNotFoundError</code> or <code>PaymentFailedError</code> repeat the erroneuos state
+semantically. Use a built-in error when its meaning is accurate; create a domain
+error when callers need domain-specific handling or context.</p>
+<h3 id="carry-structured-context">Carry structured context</h3>
+<p>Use the error name for the category and properties for details:</p>
+<pre><code class="language-js">class PaymentFailed extends Error {
+  constructor(message, { reason, cause } = {}) {
+    super(message, { cause });
+    this.name = &quot;PaymentFailed&quot;;
+    this.reason = reason;
+  }
+}
+</code></pre>
+<p>Do not create an error class for every sentence. Create distinct types around
+decisions callers genuinely need to make.</p>
+<p>Preserve the original cause when translating errors:</p>
+<pre><code class="language-js">try {
+  await paymentGateway.charge(payment);
+} catch (error) {
+  if (error instanceof GatewayDeclined) {
+    throw new PaymentDeclined(payment.id, { cause: error });
+  }
+
+  throw error;
+}
+</code></pre>
+<hr />
+<h2 id="functions">Functions</h2>
+<p>Give each function one clear responsibility and keep it at one level of
+abstraction. Prefer small functions, but do not split cohesive logic merely to
+satisfy a line-count rule.</p>
+<ul>
+<li>Keep parameter lists focused. Introduce a meaningful options object when
+  several parameters travel together.</li>
+<li>Use object parameters when several positional arguments would be unclear.</li>
+<li>Use default parameters instead of manual undefined checks when the semantics
+  are equivalent.</li>
+<li>Return early when a guard clause makes the main path easier to see.</li>
+<li>Separate pure calculation from input/output where practical.</li>
+<li>Make side effects visible in the function's name or API.</li>
+<li>Avoid boolean parameters that make calls difficult to understand.</li>
+<li>Do not use rest parameters to hide an unclear interface.</li>
+</ul>
+<pre><code class="language-js">function addItem(order, product, { quantity = 1 } = {}) {
+  if (quantity &lt;= 0) {
+    throw new RangeError(&quot;quantity must be positive&quot;);
+  }
+
+  return order.withItem(product, { quantity });
+}
+</code></pre>
+<hr />
+<h2 id="control-flow">Control Flow</h2>
+<p>Structured programming builds behaviour from three basic control structures:</p>
+<ol>
+<li><strong>Sequence</strong> — execute operations in a clear order.</li>
+<li><strong>Selection</strong> — choose a path with <code>if</code>, <code>else</code>, or <code>switch</code>.</li>
+<li><strong>Iteration</strong> — repeat behaviour with loops or collection operations.</li>
+</ol>
+<p>Compose these structures through functions instead of arbitrary jumps or hidden
+transfers of control. A reader should be able to determine what executes next
+from the code immediately in view.</p>
+<p>Each block should have one clear entry point. Prefer normal completion, guard
+clauses, <code>return</code>, <code>break</code>, and <code>continue</code> over state flags that indirectly
+control later behaviour. Multiple returns are acceptable when they make the
+paths explicit and keep the main path clear.</p>
+<pre><code class="language-js">function shippingCost(order) {
+  if (order.isDigital) {
+    return 0;
+  }
+
+  if (order.destination == null) {
+    throw new MissingDestination();
+  }
+
+  return rateFor(order.destination, order.weight);
+}
+</code></pre>
+<p>Do not force a function into a single return statement when doing so requires
+extra mutation, flags, or nesting.</p>
+<h3 id="keep-the-main-path-visible">Keep the main path visible</h3>
+<p>Handle invalid input, exceptional states, and trivial cases early. Guard clauses
+prevent the main behaviour from drifting deeper into nested blocks.</p>
+<p>Prefer:</p>
+<pre><code class="language-js">function submit(order) {
+  if (order.isEmpty) {
+    throw new EmptyOrder();
+  }
+
+  if (!order.customer.canPurchase) {
+    throw new PurchaseNotAllowed();
+  }
+
+  const payment = collectPayment(order);
+  return createReceipt(order, payment);
+}
+</code></pre>
+<p>Avoid:</p>
+<pre><code class="language-js">function submit(order) {
+  if (!order.isEmpty) {
+    if (order.customer.canPurchase) {
+      const payment = collectPayment(order);
+      return createReceipt(order, payment);
+    }
+    throw new PurchaseNotAllowed();
+  }
+  throw new EmptyOrder();
+}
+</code></pre>
+<p>Deep nesting is a design signal, not merely a formatting problem. Simplify the
+condition, return early, extract cohesive behaviour, or reconsider the data
+model before adding another level.</p>
+<h3 id="write-conditions-that-reveal-intent">Write conditions that reveal intent</h3>
+<p>Give a complex condition a domain name when that name explains the decision.</p>
+<pre><code class="language-js">const isEligibleForRefund =
+  order.isPaid &amp;&amp;
+  !order.isRefunded &amp;&amp;
+  order.age &lt;= REFUND_WINDOW;
+
+if (isEligibleForRefund) {
+  issueRefund(order);
+}
+</code></pre>
+<ul>
+<li>Prefer positive conditions when they are easier to understand.</li>
+<li>Avoid comparing booleans explicitly with <code>true</code> or <code>false</code>.</li>
+<li>Use strict equality unless coercion is deliberate.</li>
+<li>Use <code>value == null</code> only when intentionally checking for both <code>null</code> and
+  <code>undefined</code>.</li>
+<li>Do not rely on truthiness when <code>false</code>, <code>0</code>, <code>""</code>, <code>null</code>, and <code>undefined</code>
+  have different meanings.</li>
+<li>Keep assignments and other side effects out of conditions.</li>
+<li>Extract a named predicate when several boolean operators obscure the decision.</li>
+<li>Use <code>some()</code> and <code>every()</code> when they express a collection-wide question
+  directly.</li>
+</ul>
+<p>Use nullish coalescing when only missing values should trigger a default:</p>
+<pre><code class="language-js">const retryCount = options.retryCount ?? DEFAULT_RETRY_COUNT;
+</code></pre>
+<p>Do not use <code>||</code> for that purpose when <code>0</code>, <code>false</code>, or an empty string is a valid
+value.</p>
+<p>Ternary expressions are appropriate for one small choice:</p>
+<pre><code class="language-js">const label = account.isActive ? &quot;active&quot; : &quot;inactive&quot;;
+</code></pre>
+<p>Use a normal conditional when either branch performs work, contains another
+condition, or is difficult to scan. Avoid nested ternary expressions.</p>
+<h3 id="choose-the-right-iteration">Choose the right iteration</h3>
+<p>Use <code>for...of</code> when processing iterable values. Use <code>while</code> when repetition is
+controlled by a changing condition.</p>
+<pre><code class="language-js">for (const order of pendingOrders) {
+  process(order);
+}
+</code></pre>
+<ul>
+<li>Iterate over values directly instead of managing indexes unnecessarily.</li>
+<li>Use a traditional <code>for</code> loop when the index or update expression is essential
+  to the algorithm.</li>
+<li>Use <code>Object.keys()</code>, <code>Object.values()</code>, or <code>Object.entries()</code> for plain object
+  properties.</li>
+<li>Do not use <code>for...in</code> for array values.</li>
+<li>Use <code>break</code> when the required result has been found.</li>
+<li>Use <code>continue</code> for a small guard that keeps the loop body clear.</li>
+<li>Avoid modifying a collection while iterating over it unless the behaviour is
+  explicit and safe.</li>
+<li>Ensure every <code>while</code> loop makes visible progress toward termination.</li>
+<li>Avoid labelled statements; simplify or extract nested control flow instead.</li>
+</ul>
+<p>Use <code>map</code>, <code>filter</code>, <code>find</code>, <code>some</code>, and <code>every</code> when their names describe the
+operation directly. Use <code>reduce</code> only when the accumulation remains easy to
+understand.</p>
+<pre><code class="language-js">const paidOrderIds = orders
+  .filter((order) =&gt; order.isPaid)
+  .map((order) =&gt; order.id);
+</code></pre>
+<p>Prefer a loop when a chain performs side effects, requires early termination, or
+needs several intermediate decisions. Remember that <code>forEach</code> cannot be stopped
+with <code>break</code> or <code>return</code> from the enclosing function, and it does not await an
+asynchronous callback.</p>
+<h3 id="use-switch-for-one-discriminant">Use <code>switch</code> for one discriminant</h3>
+<p>Use <code>switch</code> when selecting behaviour from a closed set of values belonging to
+one concept. Prefer <code>if</code> and <code>else</code> for ranges, unrelated predicates, or simple
+boolean decisions.</p>
+<pre><code class="language-js">switch (paymentResult.status) {
+  case &quot;approved&quot;:
+    return createReceipt(paymentResult.transactionId);
+
+  case &quot;declined&quot;:
+    throw new PaymentDeclined(paymentResult.reason);
+
+  default:
+    throw new UnsupportedPaymentStatus(paymentResult.status);
+}
+</code></pre>
+<p>End each case deliberately with <code>return</code>, <code>throw</code>, or <code>break</code>. If fallthrough is
+intentional, keep the cases adjacent and document the reason. A <code>default</code> branch
+should handle an unknown value meaningfully; it should not conceal an incomplete
+domain model.</p>
+<h3 id="keep-exceptional-flow-exceptional">Keep exceptional flow exceptional</h3>
+<p>Errors transfer control beyond the current statement, so use them deliberately.</p>
+<ul>
+<li>Keep <code>try</code> blocks as narrow as practical.</li>
+<li>Catch only failures the current scope can handle or translate.</li>
+<li>Remember that JavaScript permits any value to be thrown; narrow or normalize a
+  caught value before relying on its properties.</li>
+<li>Use <code>finally</code> for cleanup that must occur whether the operation succeeds or
+  fails.</li>
+<li>Never use thrown values as a substitute for an ordinary loop or conditional.</li>
+<li>Preserve the original error with <code>cause</code> when translating it.</li>
+</ul>
+<p>The structure should tell the story: establish the preconditions, perform the
+work, and make every exit path deliberate.</p>
+<hr />
+<h2 id="modules-and-packages">Modules and Packages</h2>
+<p>Use descriptive kebab-case module file names:</p>
+<pre><code class="language-text">product-card.js
+mobile-navigation.js
+payment-processing/
+</code></pre>
+<p>Names should be descriptive and predictable. Keep code that changes together
+close together, and organize modules around features or domain responsibilities
+rather than technical type hierarchies.</p>
+<p>Avoid catch-all modules such as <code>utils.js</code>, <code>helpers.js</code>, <code>constants.js</code>, or
+<code>types.js</code>. A focused module name should explain what belongs inside it.</p>
+<p>Start with a module that serves one clear purpose. Split it when it becomes
+difficult to understand, preserving cohesion rather than applying an arbitrary
+line limit.</p>
+<p>Keep exports deliberate. Prefer named exports for reusable modules and use
+default exports only when they improve the local convention. Avoid barrel files
+that conceal dependency direction or create cycles.</p>
+<p>Do not mix module systems within a package without a documented compatibility
+reason.</p>
+<hr />
+<h2 id="data-and-state">Data and State</h2>
+<p>Prefer immutable values when they reduce the number of states a reader must
+track. Mutation is acceptable when it is local, explicit, and simpler than
+copying.</p>
+<ul>
+<li>Use objects for records with named fields and arrays for ordered collections.</li>
+<li>Use <code>Map</code> and <code>Set</code> when their semantics are genuinely required.</li>
+<li>Avoid shared mutable global state.</li>
+<li>Return new collections when mutating an input would surprise the caller.</li>
+<li>Do not use JSON serialization as a general-purpose cloning mechanism.</li>
+<li>Use classes when identity, invariants, or cohesive behavior justify them.</li>
+<li>Prefer plain functions and objects when a class adds no useful meaning.</li>
+<li>Keep object shapes stable; avoid conditionally attaching unrelated properties.</li>
+</ul>
+<pre><code class="language-js">function applyDiscount(order, discount) {
+  return {
+    ...order,
+    total: order.total - discount,
+  };
+}
+</code></pre>
+<hr />
+<h2 id="asynchronous-code">Asynchronous Code</h2>
+<p>Asynchronous work must have clear ownership and failure behavior.</p>
+<ul>
+<li>Prefer <code>async</code> and <code>await</code> when they make control flow easier to follow.</li>
+<li>Always await, return, track to completion, or deliberately detach a promise.</li>
+<li>Document intentionally detached work and handle its rejection.</li>
+<li>Run independent operations concurrently; await dependent operations in order.</li>
+<li>Use <code>Promise.all</code> when every operation must succeed and
+  <code>Promise.allSettled</code> when each outcome must be inspected.</li>
+<li>Propagate cancellation with <code>AbortSignal</code> when the platform and operation
+  support it.</li>
+<li>Apply explicit timeouts at external boundaries.</li>
+<li>Avoid <code>new Promise</code> when an existing promise can be returned directly.</li>
+<li>Do not mix callback and promise styles within one interface.</li>
+</ul>
+<pre><code class="language-js">async function loadCheckout(orderId, { signal } = {}) {
+  const [order, paymentMethods] = await Promise.all([
+    loadOrder(orderId, { signal }),
+    loadPaymentMethods({ signal }),
+  ]);
+
+  return { order, paymentMethods };
+}
+</code></pre>
+<hr />
+<h2 id="comments-and-documentation">Comments and Documentation</h2>
+<p>Code should explain what it does. Comments should explain why a decision exists,
+identify a non-obvious constraint, or preserve context that cannot be expressed
+in code.</p>
+<ul>
+<li>Keep comments accurate or remove them.</li>
+<li>Do not narrate straightforward code.</li>
+<li>Document public APIs according to the project's documentation convention.</li>
+<li>Describe externally visible behavior, parameters, return values, thrown
+  errors, and important side effects where they are not already obvious.</li>
+<li>Give TODOs an owner or issue reference when the project workflow supports it.</li>
+<li>Never leave commented-out code; version control already preserves history.</li>
+</ul>
+<hr />
+<h2 id="testing">Testing</h2>
+<p>Tests are executable descriptions of behavior.</p>
+<ul>
+<li>Name tests after the behavior and condition they verify.</li>
+<li>Follow Arrange–Act–Assert when it improves readability, without adding
+  ceremonial comments.</li>
+<li>Test public behavior rather than private implementation details.</li>
+<li>Prefer small fixtures and factories with predictable shapes.</li>
+<li>Mock at system boundaries, not every collaborator.</li>
+<li>Keep tests deterministic. Control time, randomness, environment, and external
+  services explicitly.</li>
+<li>Await asynchronous assertions and ensure rejected promises fail the test.</li>
+<li>Assert the important outcome, not every incidental detail.</li>
+<li>Add a regression test when fixing a defect when practical.</li>
+</ul>
+<pre><code class="language-js">it(&quot;rejects checkout when the coupon has expired&quot;, () =&gt; {
+  const order = orderWithCoupon({ expiresOn: &quot;2025-01-01&quot; });
+
+  expect(() =&gt;
+    checkout(order, { today: &quot;2025-01-02&quot; }),
+  ).toThrow(InvalidCouponError);
+});
+</code></pre>
+<hr />
+<h2 id="backlog-chapters">Backlog Chapters</h2>
+<p>These sections remain to be developed as the standards evolve:</p>
+<ul>
+<li>[ ] Runtime boundaries — browsers, Node.js, workers, edge runtimes, and
+      capability detection.</li>
+<li>[ ] Resource management — cleanup, disposables, streams, connections, and
+      transaction boundaries.</li>
+<li>[ ] Imports and dependency direction — package exports, circular dependencies,
+      and feature boundaries.</li>
+<li>[ ] Logging and observability — structured context, levels, tracing, and error
+      reporting.</li>
+<li>[ ] Configuration — environment variables, secrets, validation, and startup
+      failures.</li>
+<li>[ ] Persistence — transaction scope, query boundaries, migrations, and domain
+      mapping.</li>
+<li>[ ] Concurrency — workers, shared memory, synchronization, and message passing.</li>
+<li>[ ] Security — input validation, serialization, prototype pollution,
+      subprocesses, paths, and dependency hygiene.</li>
+<li>[ ] Package maintenance — lockfiles, upgrades, publishing, and supply-chain
+      controls.</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">MDN JavaScript Guide</a></li>
+<li><a href="https://tc39.es/ecma262/">ECMAScript language specification</a></li>
+<li><a href="https://nodejs.org/api/esm.html">Node.js ECMAScript modules</a></li>
+<li><a href="https://www.typescriptlang.org/docs/">TypeScript documentation</a></li>
+<li><a href="https://www.typescriptlang.org/tsconfig/">TypeScript compiler options</a></li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.e5c33ebb.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.51d95adb.min.js"></script>
+      
+    
+  </body>
+</html>

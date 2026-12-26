@@ -1,0 +1,953 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kopsha.github.io/clean-coder-playbook/practices/object-calisthenics-summary/">
+      
+      
+        <link rel="prev" href="../../principles/">
+      
+      
+        <link rel="next" href="../../guides/javascript/">
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-9.0.6">
+    
+    
+      
+        <title>Object Calisthenics - The Clean Coder's Playbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.558e4712.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.2505c338.min.css">
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="" data-md-color-accent="">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#object-calisthenics" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="The Clean Coder&#39;s Playbook" class="md-header__button md-logo" aria-label="The Clean Coder's Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Clean Coder's Playbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Object Calisthenics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kopsha/clean-coder-playbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="The Clean Coder&#39;s Playbook" class="md-nav__button md-logo" aria-label="The Clean Coder's Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    The Clean Coder's Playbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kopsha/clean-coder-playbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../principles/" class="md-nav__link">
+        Principles
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3" type="checkbox" id="__nav_3" checked>
+      
+      
+      
+        <label class="md-nav__link" for="__nav_3" tabindex="0" aria-expanded="true">
+          Practices
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Practices" data-md-level="1">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Practices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          Object Calisthenics
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        Object Calisthenics
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-nine-rules" class="md-nav__link">
+    The Nine Rules
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-use-only-one-level-of-indentation-per-method" class="md-nav__link">
+    1. Use Only One Level of Indentation per Method
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-do-not-use-the-else-keyword" class="md-nav__link">
+    2. Do Not Use the else Keyword
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-wrap-all-primitives-and-strings" class="md-nav__link">
+    3. Wrap All Primitives and Strings
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-use-first-class-collections" class="md-nav__link">
+    4. Use First-Class Collections
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-use-only-one-dot-per-line" class="md-nav__link">
+    5. Use Only One Dot per Line
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-do-not-abbreviate-names" class="md-nav__link">
+    6. Do Not Abbreviate Names
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-keep-all-entities-small" class="md-nav__link">
+    7. Keep All Entities Small
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-do-not-use-classes-with-more-than-two-instance-variables" class="md-nav__link">
+    8. Do Not Use Classes With More Than Two Instance Variables
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-do-not-use-getters-setters-or-properties" class="md-nav__link">
+    9. Do Not Use Getters, Setters, or Properties
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-exercises-to-engineering-principles" class="md-nav__link">
+    From Exercises to Engineering Principles
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-use-these-rules" class="md-nav__link">
+    How to Use These Rules
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationship-to-extreme-programming" class="md-nav__link">
+    Relationship to Extreme Programming
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    References
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_4" type="checkbox" id="__nav_4" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_4" tabindex="0" aria-expanded="false">
+          Language guides
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Language guides" data-md-level="1">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Language guides
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/javascript/" class="md-nav__link">
+        JavaScript
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/python/" class="md-nav__link">
+        Python
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-nine-rules" class="md-nav__link">
+    The Nine Rules
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-use-only-one-level-of-indentation-per-method" class="md-nav__link">
+    1. Use Only One Level of Indentation per Method
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-do-not-use-the-else-keyword" class="md-nav__link">
+    2. Do Not Use the else Keyword
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-wrap-all-primitives-and-strings" class="md-nav__link">
+    3. Wrap All Primitives and Strings
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-use-first-class-collections" class="md-nav__link">
+    4. Use First-Class Collections
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-use-only-one-dot-per-line" class="md-nav__link">
+    5. Use Only One Dot per Line
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-do-not-abbreviate-names" class="md-nav__link">
+    6. Do Not Abbreviate Names
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-keep-all-entities-small" class="md-nav__link">
+    7. Keep All Entities Small
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-do-not-use-classes-with-more-than-two-instance-variables" class="md-nav__link">
+    8. Do Not Use Classes With More Than Two Instance Variables
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-do-not-use-getters-setters-or-properties" class="md-nav__link">
+    9. Do Not Use Getters, Setters, or Properties
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-exercises-to-engineering-principles" class="md-nav__link">
+    From Exercises to Engineering Principles
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-use-these-rules" class="md-nav__link">
+    How to Use These Rules
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationship-to-extreme-programming" class="md-nav__link">
+    Relationship to Extreme Programming
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    References
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+
+<h1 id="object-calisthenics">Object Calisthenics</h1>
+<p>Object Calisthenics is a set of nine programming exercises introduced by Jeff Bay in <em>The
+ThoughtWorks Anthology</em>. The rules are deliberately restrictive. Their purpose is not to
+define a universal coding standard, but to force developers to practice encapsulation,
+cohesion, clear naming, and responsibility-driven object-oriented design.</p>
+<p>Bay originally suggested applying the rules strictly to a small project of roughly 1,000
+lines. After completing the exercise, the rules can be treated as design heuristics
+rather than absolute laws.</p>
+<h2 id="the-nine-rules">The Nine Rules</h2>
+<ol>
+<li>Use only one level of indentation per method.</li>
+<li>Do not use the <code>else</code> keyword.</li>
+<li>Wrap all primitives and strings.</li>
+<li>Use first-class collections.</li>
+<li>Use only one dot per line.</li>
+<li>Do not abbreviate names.</li>
+<li>Keep all entities small.</li>
+<li>Do not use classes with more than two instance variables.</li>
+<li>Do not use getters, setters, or properties.</li>
+</ol>
+<h2 id="1-use-only-one-level-of-indentation-per-method">1. Use Only One Level of Indentation per Method</h2>
+<p>Deep indentation is often a sign that a method is doing too much. Extract nested logic
+into well-named methods so that each method stays at a consistent level of abstraction.</p>
+<p>Instead of:</p>
+<pre><code class="language-ts">for (const order of orders) {
+  if (order.isPaid) {
+    for (const item of order.items) {
+      ship(item);
+    }
+  }
+}
+</code></pre>
+<p>Prefer:</p>
+<pre><code class="language-ts">for (const order of orders) {
+  shipPaidOrder(order);
+}
+</code></pre>
+<p>Durable principle: keep control flow shallow and each method focused on one conceptual
+operation.</p>
+<h2 id="2-do-not-use-the-else-keyword">2. Do Not Use the <code>else</code> Keyword</h2>
+<p>The exercise encourages guard clauses, early returns, polymorphism, and explicit
+alternatives. These techniques often make the main path easier to see.</p>
+<p>Instead of:</p>
+<pre><code class="language-ts">function publish(article: Article) {
+  if (article.isValid()) {
+    article.publish();
+  } else {
+    reportValidationErrors(article);
+  }
+}
+</code></pre>
+<p>Prefer:</p>
+<pre><code class="language-ts">function publish(article: Article) {
+  if (!article.isValid()) {
+    reportValidationErrors(article);
+    return;
+  }
+
+  article.publish();
+}
+</code></pre>
+<p>Durable principle: reduce branching and make exceptional conditions explicit.</p>
+<h2 id="3-wrap-all-primitives-and-strings">3. Wrap All Primitives and Strings</h2>
+<p>A primitive often carries domain meaning that its basic type cannot express. A dedicated
+type can validate its value and keep related behavior in one place.</p>
+<p>Instead of passing a plain string everywhere:</p>
+<pre><code class="language-ts">function sendEmail(address: string) {
+  // ...
+}
+</code></pre>
+<p>Represent the concept explicitly:</p>
+<pre><code class="language-ts">class EmailAddress {
+  constructor(readonly value: string) {
+    if (!value.includes(&quot;@&quot;)) {
+      throw new Error(&quot;Invalid email address&quot;);
+    }
+  }
+}
+</code></pre>
+<p>Durable principle: represent important domain concepts explicitly, especially when they
+have validation rules or behavior.</p>
+<h2 id="4-use-first-class-collections">4. Use First-Class Collections</h2>
+<p>If a class contains a collection, the exercise says that it should contain no other
+instance variables. Operations involving that collection should live with it.</p>
+<p>Instead of repeatedly filtering a raw array:</p>
+<pre><code class="language-ts">const activeUsers = users.filter((user) =&gt; user.isActive);
+</code></pre>
+<p>Create an object that owns the collection behavior:</p>
+<pre><code class="language-ts">class Users {
+  constructor(private readonly items: User[]) {}
+
+  active(): User[] {
+    return this.items.filter((user) =&gt; user.isActive);
+  }
+}
+</code></pre>
+<p>Durable principle: keep collection-specific rules and behavior close to the collection.</p>
+<h2 id="5-use-only-one-dot-per-line">5. Use Only One Dot per Line</h2>
+<p>This is the rule commonly remembered as "do not use more than one dot on one line." It
+discourages reaching through one object to manipulate another object's internals.</p>
+<p>Instead of:</p>
+<pre><code class="language-ts">dog.tail.wag();
+</code></pre>
+<p>Prefer:</p>
+<pre><code class="language-ts">dog.expressHappiness();
+</code></pre>
+<p>The caller should tell <code>dog</code> what outcome it wants instead of navigating through <code>dog</code> to
+find the object that performs the operation.</p>
+<p>This rule is closely related to the Law of Demeter:</p>
+<blockquote>
+<p>An object should communicate only with its immediate collaborators.</p>
+</blockquote>
+<p>The rule is not literally about punctuation. Fluent APIs, namespaces, optional chaining,
+and decimal numbers can contain multiple dots without violating the underlying design
+principle.</p>
+<p>Durable principle: tell objects what to do; do not navigate and manipulate their internal
+object graphs.</p>
+<h2 id="6-do-not-abbreviate-names">6. Do Not Abbreviate Names</h2>
+<p>Abbreviations save a few keystrokes but transfer interpretation work to every reader. Use
+names that communicate their meaning in the current context.</p>
+<p>Instead of:</p>
+<pre><code class="language-ts">const usrMgr = new UserManager();
+</code></pre>
+<p>Prefer:</p>
+<pre><code class="language-ts">const userManager = new UserManager();
+</code></pre>
+<p>Long names can also reveal an overly broad responsibility. If a clear name becomes
+awkwardly long, the underlying concept may need to be simplified or split.</p>
+<p>Durable principle: choose clear, contextual names and avoid unnecessary decoding.</p>
+<h2 id="7-keep-all-entities-small">7. Keep All Entities Small</h2>
+<p>The original exercise imposes strict size limits on packages, classes, and methods. The
+exact numbers matter less than the pressure they create to separate responsibilities.</p>
+<p>Small entities are easier to:</p>
+<ul>
+<li>understand;</li>
+<li>name;</li>
+<li>test;</li>
+<li>reuse;</li>
+<li>replace;</li>
+<li>review.</li>
+</ul>
+<p>Durable principle: keep components cohesive and small enough to understand without
+excessive context.</p>
+<h2 id="8-do-not-use-classes-with-more-than-two-instance-variables">8. Do Not Use Classes With More Than Two Instance Variables</h2>
+<p>This extreme constraint forces developers to look for groups of state that belong
+together as separate concepts.</p>
+<p>For example:</p>
+<pre><code class="language-ts">class Customer {
+  constructor(
+    private readonly street: string,
+    private readonly city: string,
+    private readonly postalCode: string,
+  ) {}
+}
+</code></pre>
+<p>may reveal a missing abstraction:</p>
+<pre><code class="language-ts">class Address {
+  constructor(
+    private readonly street: string,
+    private readonly city: string,
+    private readonly postalCode: string,
+  ) {}
+}
+
+class Customer {
+  constructor(private readonly address: Address) {}
+}
+</code></pre>
+<p>The example still gives <code>Address</code> three fields because the production lesson is cohesion,
+not blind compliance with the exercise.</p>
+<p>Durable principle: group related state into cohesive concepts and keep object state
+minimal.</p>
+<h2 id="9-do-not-use-getters-setters-or-properties">9. Do Not Use Getters, Setters, or Properties</h2>
+<p>Getters and setters can expose an object's internal representation while preserving only
+the appearance of encapsulation.</p>
+<p>Instead of asking for data and making a decision elsewhere:</p>
+<pre><code class="language-ts">if (account.balance &gt;= amount) {
+  account.balance -= amount;
+}
+</code></pre>
+<p>Ask the object to perform the behavior:</p>
+<pre><code class="language-ts">account.withdraw(amount);
+</code></pre>
+<p>The object can then protect its own invariants:</p>
+<pre><code class="language-ts">class Account {
+  constructor(private balance: number) {}
+
+  withdraw(amount: number) {
+    if (amount &gt; this.balance) {
+      throw new Error(&quot;Insufficient funds&quot;);
+    }
+
+    this.balance -= amount;
+  }
+}
+</code></pre>
+<p>Durable principle: expose behavior instead of internal representation, and let objects
+protect their own invariants.</p>
+<h2 id="from-exercises-to-engineering-principles">From Exercises to Engineering Principles</h2>
+<table>
+<thead>
+<tr>
+<th>Exercise rule</th>
+<th>Durable principle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One indentation level</td>
+<td>Keep control flow shallow</td>
+</tr>
+<tr>
+<td>No <code>else</code></td>
+<td>Prefer guard clauses and explicit alternatives</td>
+</tr>
+<tr>
+<td>Wrap primitives</td>
+<td>Represent domain concepts explicitly</td>
+</tr>
+<tr>
+<td>First-class collections</td>
+<td>Keep collection behavior with the collection</td>
+</tr>
+<tr>
+<td>One dot per line</td>
+<td>Tell objects what to do; do not navigate their internals</td>
+</tr>
+<tr>
+<td>No abbreviations</td>
+<td>Use clear, contextual names</td>
+</tr>
+<tr>
+<td>Small entities</td>
+<td>Keep responsibilities focused</td>
+</tr>
+<tr>
+<td>Two instance variables</td>
+<td>Prefer cohesive objects with little state</td>
+</tr>
+<tr>
+<td>No getters or setters</td>
+<td>Expose behavior instead of internal representation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-use-these-rules">How to Use These Rules</h2>
+<p>Object Calisthenics works best as a deliberate practice exercise:</p>
+<ol>
+<li>Choose a small, self-contained project.</li>
+<li>Apply all nine rules strictly.</li>
+<li>Notice where each constraint creates friction.</li>
+<li>Identify the design problem exposed by that friction.</li>
+<li>Refactor toward clearer responsibilities and stronger encapsulation.</li>
+<li>After the exercise, retain the principles without treating the literal rules as dogma.</li>
+</ol>
+<p>The important question is not:</p>
+<blockquote>
+<p>Did this code obey every rule?</p>
+</blockquote>
+<p>It is:</p>
+<blockquote>
+<p>What design weakness was the rule trying to make visible?</p>
+</blockquote>
+<h2 id="relationship-to-extreme-programming">Relationship to Extreme Programming</h2>
+<p>Object Calisthenics is not part of the original Extreme Programming rule set. However, it
+fits naturally with XP practices:</p>
+<ul>
+<li>simple design;</li>
+<li>continuous refactoring;</li>
+<li>test-driven development;</li>
+<li>shared coding standards;</li>
+<li>collective code ownership.</li>
+</ul>
+<p>Extreme Programming describes how a team can safely evolve software through rapid
+feedback. Object Calisthenics provides exercises for improving the internal design of the
+code being evolved.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Jeff Bay, "Object Calisthenics," in <em>The ThoughtWorks Anthology</em>:
+  <a href="https://www.bennadel.com/resources/uploads/2012/objectcalisthenics.pdf">https://www.bennadel.com/resources/uploads/2012/objectcalisthenics.pdf</a></li>
+<li>Mark Needham, "Object Calisthenics: First Thoughts":
+  <a href="https://www.markhneedham.com/blog/2008/11/06/object-calisthenics-first-thoughts/">https://www.markhneedham.com/blog/2008/11/06/object-calisthenics-first-thoughts/</a></li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.e5c33ebb.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.51d95adb.min.js"></script>
+      
+    
+  </body>
+</html>

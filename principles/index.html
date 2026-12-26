@@ -1,0 +1,1017 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://kopsha.github.io/clean-coder-playbook/principles/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../practices/object-calisthenics-summary/">
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.4.2, mkdocs-material-9.0.6">
+    
+    
+      
+        <title>Principles - The Clean Coder's Playbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.558e4712.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.2505c338.min.css">
+      
+      
+
+    
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="" data-md-color-accent="">
+  
+    
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#principles" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="The Clean Coder&#39;s Playbook" class="md-header__button md-logo" aria-label="The Clean Coder's Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            The Clean Coder's Playbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Principles
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kopsha/clean-coder-playbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="The Clean Coder&#39;s Playbook" class="md-nav__button md-logo" aria-label="The Clean Coder's Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    The Clean Coder's Playbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kopsha/clean-coder-playbook" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+      
+
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        Introduction
+      </a>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          Principles
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        Principles
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-this-playbook" class="md-nav__link">
+    How to Read This Playbook
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-flow" class="md-nav__link">
+    Control Flow
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decomposition" class="md-nav__link">
+    Decomposition
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stop-writing-classes" class="md-nav__link">
+    Stop Writing Classes
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simplicity" class="md-nav__link">
+    Simplicity
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correctness" class="md-nav__link">
+    Correctness
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incremental-development" class="md-nav__link">
+    Incremental Development
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feedback" class="md-nav__link">
+    Feedback
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collective-maintainability" class="md-nav__link">
+    Collective Maintainability
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sustainable-engineering" class="md-nav__link">
+    Sustainable Engineering
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-extreme-programming-practices" class="md-nav__link">
+    Core eXtreme Programming Practices
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#applying-the-playbook" class="md-nav__link">
+    Applying the Playbook
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language-specific-guidance" class="md-nav__link">
+    Language-specific Guidance
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#foundations-and-further-reading" class="md-nav__link">
+    Foundations and Further Reading
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_3" type="checkbox" id="__nav_3" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_3" tabindex="0" aria-expanded="false">
+          Practices
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Practices" data-md-level="1">
+        <label class="md-nav__title" for="__nav_3">
+          <span class="md-nav__icon md-icon"></span>
+          Practices
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../practices/object-calisthenics-summary/" class="md-nav__link">
+        Object Calisthenics
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+      
+      
+      
+
+  
+  
+  
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+      
+      
+      
+      <input class="md-nav__toggle md-toggle " data-md-toggle="__nav_4" type="checkbox" id="__nav_4" >
+      
+      
+      
+        <label class="md-nav__link" for="__nav_4" tabindex="0" aria-expanded="false">
+          Language guides
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <nav class="md-nav" aria-label="Language guides" data-md-level="1">
+        <label class="md-nav__title" for="__nav_4">
+          <span class="md-nav__icon md-icon"></span>
+          Language guides
+        </label>
+        <ul class="md-nav__list" data-md-scrollfix>
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/javascript/" class="md-nav__link">
+        JavaScript
+      </a>
+    </li>
+  
+
+            
+          
+            
+              
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/python/" class="md-nav__link">
+        Python
+      </a>
+    </li>
+  
+
+            
+          
+        </ul>
+      </nav>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-this-playbook" class="md-nav__link">
+    How to Read This Playbook
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#control-flow" class="md-nav__link">
+    Control Flow
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decomposition" class="md-nav__link">
+    Decomposition
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stop-writing-classes" class="md-nav__link">
+    Stop Writing Classes
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simplicity" class="md-nav__link">
+    Simplicity
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correctness" class="md-nav__link">
+    Correctness
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#incremental-development" class="md-nav__link">
+    Incremental Development
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feedback" class="md-nav__link">
+    Feedback
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collective-maintainability" class="md-nav__link">
+    Collective Maintainability
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sustainable-engineering" class="md-nav__link">
+    Sustainable Engineering
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-extreme-programming-practices" class="md-nav__link">
+    Core eXtreme Programming Practices
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#applying-the-playbook" class="md-nav__link">
+    Applying the Playbook
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language-specific-guidance" class="md-nav__link">
+    Language-specific Guidance
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#foundations-and-further-reading" class="md-nav__link">
+    Foundations and Further Reading
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+
+<h1 id="principles">Principles</h1>
+<h2 id="how-to-read-this-playbook">How to Read This Playbook</h2>
+<p>The guidance is organised as a hierarchy:</p>
+<blockquote>
+<p><strong>Values → Principles → Practices → Context-specific rules → Examples</strong></p>
+</blockquote>
+<p>Values and principles should remain durable. Practices and rules may change
+with the language, system, team, and problem.</p>
+<p>The major sections below state principles. Their bullet points describe
+practices that commonly support those principles; teams should turn them into
+context-specific rules only when their environment justifies doing so.</p>
+<p>For example:</p>
+<ul>
+<li><strong>Value:</strong> Simplicity</li>
+<li><strong>Principle:</strong> Build only what is currently justified</li>
+<li><strong>Practice:</strong> YAGNI</li>
+<li><strong>Rule:</strong> Do not add an extension point without a known second use case</li>
+<li><strong>Example:</strong> Start with a switch; introduce a registry when runtime
+  extensibility becomes necessary</li>
+</ul>
+<p>"Keep it simple" is a durable principle. "Always use a switch" is not.</p>
+<h2 id="control-flow">Control Flow</h2>
+<ul>
+<li>Build control flow from sequence, selection, and iteration.</li>
+<li>Keep control flow explicit and locally understandable.</li>
+<li>Prefer early returns when they reduce nesting and make preconditions clear.</li>
+<li>Avoid unstructured jumps, hidden execution, and unnecessary recursion.</li>
+<li>Keep each unit at one consistent level of abstraction.</li>
+<li>Make exceptional paths as deliberate and understandable as successful paths.</li>
+</ul>
+<p>A reader should be able to follow the execution of a unit without reconstructing
+the whole system in their head.</p>
+<p>For example, guard clauses can make preconditions explicit and keep the main
+path visible:</p>
+<pre><code class="language-ts">// Harder to follow
+function submit(order: Order): Receipt {
+  if (!order.isEmpty) {
+    if (order.customer.canPurchase) {
+      return createReceipt(collectPayment(order));
+    }
+    throw new PurchaseNotAllowed();
+  }
+  throw new EmptyOrder();
+}
+
+// Main path remains visible
+function submit(order: Order): Receipt {
+  if (order.isEmpty) {
+    throw new EmptyOrder();
+  }
+
+  if (!order.customer.canPurchase) {
+    throw new PurchaseNotAllowed();
+  }
+
+  const payment = collectPayment(order);
+  return createReceipt(payment);
+}
+</code></pre>
+<h2 id="decomposition">Decomposition</h2>
+<ul>
+<li>Divide systems into cohesive modules with explicit responsibilities.</li>
+<li>Let each function perform one conceptual operation.</li>
+<li>Hide implementation details behind small, stable interfaces.</li>
+<li>Prefer composition over deep inheritance and shared mutable state.</li>
+<li>Keep dependencies visible and directed.</li>
+<li>Introduce abstractions after understanding the concrete cases they represent.</li>
+</ul>
+<p>Decomposition should reduce the amount of context needed to understand a
+change. A boundary that merely moves complexity elsewhere is not an
+improvement.</p>
+<p>Keep dependencies visible by passing capabilities into the operation that uses
+them:</p>
+<pre><code class="language-ts">type Charge = (amount: Money) =&gt; Promise&lt;Payment&gt;;
+
+async function checkout(
+  order: Order,
+  charge: Charge,
+): Promise&lt;Receipt&gt; {
+  const payment = await charge(order.total);
+  return Receipt.for(order, payment);
+}
+
+const receipt = await checkout(order, stripeGateway.charge);
+</code></pre>
+<p>The domain operation does not need to know which payment provider performs the
+charge, and a test can supply the same capability without infrastructure.</p>
+<h2 id="stop-writing-classes">Stop Writing Classes</h2>
+<p>If an object is created only to call one method and is then discarded, use a
+function instead. A class with two methods, one of them the constructor, is a
+strong signal that the class adds ceremony without providing useful state or
+behaviour.</p>
+<pre><code class="language-ts">// Unnecessary lifecycle and indirection
+class ReceiptFormatter {
+  constructor(private readonly currency: Currency) {}
+
+  format(receipt: Receipt): string {
+    return `${receipt.total.toString()} ${this.currency.code}`;
+  }
+}
+
+const output = new ReceiptFormatter(currency).format(receipt);
+
+// The operation is the abstraction
+function formatReceipt(receipt: Receipt, currency: Currency): string {
+  return `${receipt.total.toString()} ${currency.code}`;
+}
+
+const output = formatReceipt(receipt, currency);
+</code></pre>
+<p>Before introducing a class, ask whether the language already provides the data
+structure you need. A thin wrapper around a map, list, tuple, or record is not a
+domain model unless it adds meaningful invariants or behaviour. Prefer the
+built-in representation until the domain demands more.</p>
+<p>Apply the same pressure to the structure surrounding a class:</p>
+<ul>
+<li>Keep namespaces shallow. They prevent name collisions; they should not encode
+  an elaborate taxonomy.</li>
+<li>Do not create a module merely to hold one class or one exception.</li>
+<li>Introduce a custom exception only when callers can handle the failure more
+  meaningfully than they could with an existing error type.</li>
+<li>Judge an API by the code required to use it. Layers that only forward a call
+  or rename a value are costs, not abstractions.</li>
+</ul>
+<p>Use a class when instances have a meaningful identity or lifecycle, preserve
+state across operations, or protect invariants by keeping related behaviour and
+data together. Do not introduce one merely to give a single operation a noun.</p>
+<h2 id="simplicity">Simplicity</h2>
+<ul>
+<li>Implement the simplest design that satisfies the current requirements.</li>
+<li>Do not build speculative flexibility.</li>
+<li>Prefer obvious code over clever code.</li>
+<li>Remove duplication when doing so reveals a useful concept.</li>
+<li>Do not force superficially similar code into one abstraction when its reasons
+  to change are different.</li>
+<li>Optimise only when evidence identifies a meaningful problem.</li>
+<li>Delete code, configuration, and dependencies that no longer earn their place.</li>
+</ul>
+<p>Simple does not mean simplistic. A simple design makes its essential complexity
+visible without adding accidental complexity.</p>
+<p>Start with the concrete requirement rather than an abstraction for imagined
+variation:</p>
+<pre><code class="language-python"># One known case: keep it direct.
+def shipping_cost(order: Order) -&gt; Money:
+    return FLAT_SHIPPING_RATE
+</code></pre>
+<p>Introduce alternatives when the domain actually requires them:</p>
+<pre><code class="language-python">def shipping_cost(order: Order) -&gt; Money:
+    match order.delivery_method:
+        case DeliveryMethod.STANDARD:
+            return Money(&quot;5.00&quot;)
+        case DeliveryMethod.EXPRESS:
+            return Money(&quot;15.00&quot;)
+</code></pre>
+<p>There is no need for a strategy hierarchy until the known cases justify one.</p>
+<h2 id="correctness">Correctness</h2>
+<ul>
+<li>Express contracts and invariants through types, interfaces, validation, and
+  tests.</li>
+<li>Validate data at system boundaries.</li>
+<li>Handle errors explicitly; never silently discard meaningful failures.</li>
+<li>Keep side effects visible, contained, and observable.</li>
+<li>Test observable behaviour rather than implementation details.</li>
+<li>Add a reproducible test for every defect when practical.</li>
+<li>Make invalid states difficult to represent.</li>
+</ul>
+<p>Correctness is not established by tests alone. It comes from clear contracts,
+sound design, executable checks, and production evidence working together.</p>
+<p>Keep validation and side effects at visible boundaries so the domain operation
+can work with trusted values:</p>
+<pre><code class="language-python">def handle_checkout(payload: object) -&gt; Receipt:
+    request = CheckoutRequest.parse(payload)
+    order = repository.get(request.order_id)
+
+    receipt = checkout(order)
+    repository.save(order)
+
+    return receipt
+</code></pre>
+<p>Use domain types to validate values once and make invalid states difficult to
+pass deeper into the system:</p>
+<pre><code class="language-ts">class Quantity {
+  private constructor(readonly value: number) {}
+
+  static from(value: number): Quantity {
+    if (!Number.isInteger(value) || value &lt;= 0) {
+      throw new InvalidQuantity(value);
+    }
+
+    return new Quantity(value);
+  }
+}
+</code></pre>
+<p>Separate decisions from effects when doing so makes the behaviour easier to
+verify:</p>
+<pre><code class="language-python">def decide_discount(order: Order) -&gt; Discount:
+    if order.total &gt;= MONEY_100:
+        return Discount.percent(10)
+
+    return Discount.none()
+
+
+def complete_order(order: Order, repository: OrderRepository) -&gt; None:
+    discount = decide_discount(order)
+    order.apply(discount)
+    repository.save(order)
+</code></pre>
+<p>Test the observable contract rather than the private steps used to implement
+it:</p>
+<pre><code class="language-ts">it(&quot;rejects checkout when the order is empty&quot;, async () =&gt; {
+  const order = Order.empty();
+
+  await expect(checkout(order, charge))
+    .rejects.toBeInstanceOf(EmptyOrder);
+
+  expect(charge).not.toHaveBeenCalled();
+});
+</code></pre>
+<h2 id="incremental-development">Incremental Development</h2>
+<ul>
+<li>Work in small, complete, verifiable changes.</li>
+<li>Keep the main branch working and releasable throughout development.</li>
+<li>Integrate frequently.</li>
+<li>Refactor continuously while tests protect existing behaviour.</li>
+<li>Separate behavioural changes from structural changes when that improves
+  reviewability.</li>
+<li>Prefer reversible decisions when uncertainty is high.</li>
+<li>Deliver the smallest useful slice and learn from it.</li>
+</ul>
+<p>Small steps reduce risk, shorten feedback loops, and make mistakes easier to
+locate and reverse.</p>
+<p>A useful increment crosses the layers it needs to deliver verified behaviour;
+it is not merely one unfinished architectural layer:</p>
+<pre><code class="language-text">Change 1: calculate the order total and test it
+Change 2: expose the total through the checkout endpoint
+Change 3: collect payment and record the outcome
+Change 4: add production telemetry and failure handling
+</code></pre>
+<h2 id="feedback">Feedback</h2>
+<ul>
+<li>Obtain feedback from tests, users, production telemetry, and teammates.</li>
+<li>Shorten the time between making a decision and learning whether it was
+  correct.</li>
+<li>Treat code review as collaborative design, not merely approval.</li>
+<li>Prefer running software and measured outcomes over assumptions.</li>
+<li>Revise decisions when new evidence appears.</li>
+<li>Make failures fast, visible, and informative.</li>
+</ul>
+<p>Feedback is valuable only when it can influence the work. Automate it where
+possible and keep it close to the decision it evaluates.</p>
+<p>Prefer structured, actionable telemetry over messages that lose the context of
+an operation:</p>
+<pre><code class="language-python">logger.info(
+    &quot;checkout_completed&quot;,
+    extra={
+        &quot;order_id&quot;: str(order.id),
+        &quot;payment_id&quot;: str(receipt.payment_id),
+        &quot;total&quot;: str(order.total),
+    },
+)
+</code></pre>
+<p>Record enough context to investigate behaviour, but do not log secrets or full
+request payloads by default.</p>
+<h2 id="collective-maintainability">Collective Maintainability</h2>
+<ul>
+<li>Write code for the next reader.</li>
+<li>Follow shared conventions consistently.</li>
+<li>Use the language of the domain.</li>
+<li>Keep documentation close to the decisions it explains.</li>
+<li>Ensure important areas are understood by more than one person.</li>
+<li>Improve code whenever you work in it without expanding changes recklessly.</li>
+<li>Treat the codebase as a shared responsibility.</li>
+</ul>
+<p>Maintainability is a property of both software and team practice. Code that
+only one person can safely change is an operational risk.</p>
+<h2 id="sustainable-engineering">Sustainable Engineering</h2>
+<ul>
+<li>Maintain a pace that preserves judgement and quality.</li>
+<li>Automate repetitive verification and delivery.</li>
+<li>Make releases routine, reversible, and observable.</li>
+<li>Address technical debt deliberately instead of allowing it to accumulate
+  invisibly.</li>
+<li>Do not trade long-term system health for unexamined short-term speed.</li>
+<li>Keep operational responsibilities proportional to the team's capacity.</li>
+</ul>
+<p>Sustainable work is not slower work. It avoids the recurring cost of exhaustion,
+fragile systems, emergency releases, and preventable rework.</p>
+<h2 id="core-extreme-programming-practices">Core eXtreme Programming Practices</h2>
+<p>The principles above are reinforced by a set of practical habits:</p>
+<ul>
+<li><strong>Test-first development:</strong> clarify expected behaviour before or alongside
+  implementation.</li>
+<li><strong>Continuous integration:</strong> combine and verify changes frequently.</li>
+<li><strong>Refactoring:</strong> improve the design without changing observable behaviour.</li>
+<li><strong>Simple design:</strong> build what is needed now and keep the design open to
+  evidence.</li>
+<li><strong>Pairing and collaboration:</strong> solve difficult problems with more than one
+  perspective.</li>
+<li><strong>Collective ownership:</strong> allow any qualified team member to improve any part
+  of the system.</li>
+<li><strong>Small releases:</strong> deliver useful increments and learn from real use.</li>
+<li><strong>Sustainable pace:</strong> preserve the team's ability to make sound decisions.</li>
+</ul>
+<p>These practices support one another. Tests enable refactoring, small changes
+enable frequent integration, and frequent feedback keeps simple designs honest.</p>
+<h2 id="applying-the-playbook">Applying the Playbook</h2>
+<p>When rules appear to conflict, ask:</p>
+<ol>
+<li>Which choice makes the behaviour easiest to understand?</li>
+<li>Which choice makes correctness easiest to verify?</li>
+<li>Which choice is least expensive to change?</li>
+<li>What evidence supports the additional complexity?</li>
+<li>Can the decision be postponed until more is known?</li>
+<li>Are inputs validated at the system boundary?</li>
+<li>Are side effects and dependencies visible?</li>
+<li>Does the change include verification proportionate to its risk?</li>
+<li>Is each new abstraction supported by concrete cases?</li>
+<li>Can another team member safely understand, operate, and change it?</li>
+</ol>
+<p>Choose deliberately, document consequential trade-offs, and revise the decision
+when the context changes.</p>
+<h2 id="language-specific-guidance">Language-specific Guidance</h2>
+<ul>
+<li><a href="../guides/javascript/">JavaScript and TypeScript</a> - types, naming, errors,
+  asynchronous work, modules, state, and testing.</li>
+<li><a href="../guides/python/">Python</a> - typing, naming, exceptions, control flow,
+  packages, state, and testing.</li>
+</ul>
+<h2 id="foundations-and-further-reading">Foundations and Further Reading</h2>
+<p>These works offer useful context for the principles in this playbook. They
+cover structured programming, evolutionary design, and the craft of changing
+and reading code; the summaries here do not replace the original material.</p>
+<ul>
+<li>Edsger W. Dijkstra, <a href="https://www.cs.utexas.edu/~EWD/ewd02xx/EWD249.PDF"><em>Notes on Structured Programming</em></a> — a foundational discussion of
+  structured programming and reasoning about programs.</li>
+<li>Kent Beck and Cynthia Andres, <a href="https://www.informit.com/store/extreme-programming-explained-embrace-change-9780321278654"><em>eXtreme Programming Explained: Embrace
+  Change</em></a>,
+  2nd edition — an account of XP practices and how teams can adapt them.</li>
+<li>Martin Fowler, <a href="https://martinfowler.com/books/refactoring.html"><em>Refactoring: Improving the Design of Existing Code</em></a>,
+  2nd edition — a practical guide to improving code through small,
+  behavior-preserving transformations.</li>
+<li>Robert C. Martin, <a href="https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship-2nd-edition/P200000013239"><em>Clean Code: A Handbook of Agile Software
+  Craftsmanship</em></a>,
+  2nd edition — guidance on writing and improving code that people can
+  understand and maintain.</li>
+<li>Jack Diederich, <a href="https://us.pycon.org/2012/schedule/presentation/352/"><em>Stop Writing Classes</em></a>,
+  PyCon US 2012 — examples of removing unnecessary classes, exceptions, and
+  modules.</li>
+</ul>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    <script id="__config" type="application/json">{"base": "..", "features": [], "search": "../assets/javascripts/workers/search.e5c33ebb.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.51d95adb.min.js"></script>
+      
+    
+  </body>
+</html>
