@@ -47,17 +47,23 @@ The guidance is for engineering judgement, not a catalogue of rituals. Apply
 it in context, challenge it with evidence, and prefer the principle behind a
 rule over mechanical compliance.
 
-## Explore the Playbook
+## Where should you start?
 
-- [Principles](principles.md) - durable guidance for everyday design and
-  engineering decisions.
-- [JavaScript and TypeScript](guides/javascript.md) - language-specific
-  conventions and examples.
-- [Python](guides/python.md) - language-specific conventions and examples.
+Start with [Principles](principles.md). You'll find two versions of
+`submit`. Can either one charge the customer for an empty order?
+How much of each function do you need to read to be sure?
 
-Use the principles when designing code, reviewing changes, and establishing
-team conventions. The language guides turn them into concrete conventions and
-examples for each language.
+Then try the second exercise in
+[Object Calisthenics](practices/object-calisthenics-summary.md).
+Take a function you know and rewrite it without `else`. Which version
+would you rather change?
+
+If you're reviewing code that handles payments, go straight to the
+example in your language. The
+[JavaScript and TypeScript](guides/javascript.md) guide uses `switch`
+to decide whether to issue a receipt or report a declined payment.
+In [Python](guides/python.md), see how `match` picks out the transaction
+ID for an approved payment or the reason for a decline.
 
 > _"Design and programming are human activities; forget that and all is lost."_  
 > Bjarne Stroustrup, 1991
